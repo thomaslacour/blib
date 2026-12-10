@@ -209,8 +209,8 @@ name = "Facebook"
 url = "https://www.facebook.com/AssoBLIB"
 weight = 20
 [[menus.follow]]
-name = "Soutenir l'asso sur HelloAsso"
-url = "https://www.helloasso.com/associations/blib"
+name = "Soutenir le festival {annee} (cagnotte)"
+url = "https://www.helloasso.com/associations/blib/collectes/festival-blib-2027"
 weight = 30
 
 # Pied de page, colonne « Infos »

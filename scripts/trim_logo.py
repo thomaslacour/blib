@@ -10,7 +10,8 @@ side) and prints the line to paste in data/exhibitors.yaml.
 Partner: writes assets/images/partners/<name>.png, where the site picks it up,
 as a plain ink logo on a transparent background (colours black, white removed).
 --clear also makes the background around the logo transparent (the colour of the
-corners, e.g. a white or black square).
+corners, e.g. a white or black square). --dark keeps only the black parts of a
+partner logo (coloured shapes behind the lettering are removed).
 Margins (transparent, or close to the corner colour, often white) are removed so
 that every logo looks the same size on the site. Needs Pillow.
 """
@@ -56,17 +57,22 @@ def clear(img: Image.Image, tolerance: int = 40) -> Image.Image:
     return img
 
 
-def ink(img: Image.Image, colour=(32, 34, 37)) -> Image.Image:
-    """Plain ink logo: white and light greys (above 220) become transparent,
-    every colour a third of the way from white becomes solid ink (the dark
-    grey of the Bordeaux logo), edges stay smooth."""
+def ink(img: Image.Image, dark_only: bool = False, colour=(32, 34, 37)) -> Image.Image:
+    """Plain ink logo (the dark grey of the Bordeaux logo), edges stay smooth.
+    Default: white and light greys (above 220) become transparent, every colour
+    a third of the way from white becomes solid ink.
+    dark_only: only black and dark parts are kept, colours are removed (for a
+    logo with coloured shapes behind its lettering)."""
     img = img.convert("RGBA")
     px = img.load()
     for y in range(img.height):
         for x in range(img.width):
             r, g, b, a = px[x, y]
-            far = max(255 - min(255, c * 255 // 220) for c in (r, g, b))
-            px[x, y] = (*colour, min(255, far * 3) * a // 255)
+            if dark_only:
+                level = max(0, min(255, (155 - max(r, g, b)) * 255 // 80))
+            else:
+                level = min(255, 3 * max(255 - min(255, c * 255 // 220) for c in (r, g, b)))
+            px[x, y] = (*colour, level * a // 255)
     return img
 
 
@@ -83,13 +89,13 @@ def unmix(pixel: tuple, bg: tuple) -> tuple:
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
-    if len(args) != 2 or flags - {"--partner", "--clear"}:
+    if len(args) != 2 or flags - {"--partner", "--clear", "--dark"}:
         sys.exit(__doc__)
     img = Image.open(args[0])
     img = trim(clear(img)) if "--clear" in flags else trim(img)
     img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
     if "--partner" in flags:
-        img = ink(img)
+        img = trim(ink(img, dark_only="--dark" in flags))  # trim again: removed colours leave margins
         out = ROOT / "assets" / "images" / "partners" / f"{args[1]}.png"
         out.parent.mkdir(parents=True, exist_ok=True)
         img.save(out)

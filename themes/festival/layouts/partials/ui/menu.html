@@ -4,6 +4,6 @@
 */ -}}
 <ul {{ .attrs | default "" | safeHTMLAttr }}>
 {{- range .menu }}
-  <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+  <li><a href="{{ .URL | relURL }}">{{ partial "lib/tokens.html" .Name }}</a></li>
 {{- end }}
 </ul>

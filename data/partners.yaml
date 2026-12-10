@@ -13,5 +13,10 @@
   logo: bordeaux.png
 - name: "La Malterie Occitane"
   logo: malterie-occitane.png
+  link: "https://www.malterieoccitane.fr/"
 - name: "Pinteo"
   logo: pinteo.png
+  link: "https://pinteo.fr/"
+- name: "Hiro"
+  logo: hiro.png
+  link: "https://www.instagram.com/hiro.craftbeer"
