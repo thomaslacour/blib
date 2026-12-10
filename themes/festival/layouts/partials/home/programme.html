@@ -1,6 +1,7 @@
 {{- /*
   Programme: events of data/programme.yaml + Grand Final days of hugo.toml.
-  Without any week event: a "coming soon" box. Filtering is done by main.js.
+  Without any week event: only a short "coming soon" box (no golden ticket,
+  filters or map). Filtering is done by main.js.
 */ -}}
 {{ $p := site.Params.programme -}}
 {{ $f := partialCached "lib/festival.html" "festival" -}}
@@ -45,10 +46,10 @@
       </fieldset>
     </form>
     {{ else }}
-    {{ partial "ui/soon.html" (dict "text" $p.empty "days" $f.days) }}
+    {{ partial "ui/soon.html" (dict "text" $p.empty) }}
     {{ end }}
 
-    {{ with site.Params.golden_ticket }}{{ if .enable }}
+    {{ with site.Params.golden_ticket }}{{ if and .enable $hasWeek }}
     <aside class="golden-ticket" aria-label="{{ .title }}">
       <p><b>{{ .title }}</b> · {{ partial "lib/text.html" .text }}</p>
       {{ $gt := . }}{{ with .total }}{{ $left := $gt.left | default 0 -}}

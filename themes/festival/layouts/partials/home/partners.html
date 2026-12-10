@@ -3,6 +3,8 @@
   (scripts/trim_logo.py --partner makes it a plain ink logo; any other file is
   greyed by the CSS). data/partners.yaml gives a name, a link and the order (entries first,
   then the other files by name); an entry without a logo shows as a name pill.
+  On hover or focus, a logo's name replaces the title (main.js, eyebrow_hover above it);
+  on touch screens (no hover) the name is written under each logo instead.
 */ -}}
 {{ $p := site.Params.partners -}}
 {{ $list := slice -}}
@@ -18,7 +20,7 @@
     {{ $list = $list | append (dict "name" $name "link" "" "img" .) -}}
   {{ end -}}
 {{ end -}}
-<section class="sec sec--white" aria-labelledby="part-title">
+<section class="sec sec--white" aria-labelledby="part-title"{{ with $p.eyebrow_hover }} data-eyebrow-hover="{{ . }}"{{ end }}>
   <div class="wrap">
     {{ partial "ui/section-head.html" (dict "p" $p "id" "part-title" "class" "sec-head--small") }}
     <ul class="partners">
@@ -31,7 +33,7 @@
           {{ $src = .Fit "400x400 webp q88" -}}
           {{ $size = printf ` width="%d" height="%d" style="--r:%.3f"` $src.Width $src.Height (div (float $src.Width) $src.Height) -}}
         {{ end -}}
-        {{ $inner = printf `<img src="%s" alt="%s" loading="lazy"%s>` $src.RelPermalink ($e.name | htmlEscape) $size -}}
+        {{ $inner = printf `<img src="%s" alt="%s" loading="lazy"%s><span class="partner-caption" aria-hidden="true">%s</span>` $src.RelPermalink ($e.name | htmlEscape) $size ($e.name | htmlEscape) -}}
         {{ $class = "partner partner--logo" -}}
       {{ end -}}
       <li>{{ with $e.link }}{{ printf `<a class="%s" href="%s">%s</a>` $class (. | htmlEscape) $inner | safeHTML }}{{ else }}{{ printf `<span class="%s">%s</span>` $class $inner | safeHTML }}{{ end }}</li>

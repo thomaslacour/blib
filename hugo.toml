@@ -65,8 +65,8 @@ header = "Billetterie"                  # bouton de l'en-tête
 bar = "Grand Final<br>{final}"          # texte de la barre mobile
 
 [params.hero]
-title = ["Bordeaux", "Beer", "Festival"]   # trois lignes, la 2e en grand et en jaune
-title_side = "Craft"                       # mot écrit à la verticale devant la 2e ligne ; "" pour l'enlever
+title = ["Bordeaux", "Biere", "Festival"]  # trois lignes, la 2e en grand et en jaune
+title_side = "Craft"                       # mot rouge penché en bas à droite de la 2e ligne, comme sur l'affiche ; "" pour l'enlever
 programme_button = "Voir le programme"
 mascot_alt = "La chope mascotte du festival danse au milieu des pâquerettes et des confettis"
 [params.hero.tag]                          # étiquette rouge ; supprimer le bloc pour la cacher
@@ -98,7 +98,7 @@ lead = "TTO, rencontres, visites de brasseries, ateliers et quiz dans les bars e
 empty = "Le programme de la semaine sera annoncé prochainement. Suis-nous sur Instagram pour ne rien rater !"
 map_title = "Carte des lieux"  # vue Carte du programme (lieux dans data/venues.yaml)
 
-[params.golden_ticket]       # encadré sous le programme ; enable = false le cache
+[params.golden_ticket]       # encadré sous le programme, montré seulement quand des événements sont annoncés ; enable = false le cache
 enable = true
 title = "Ticket d'Or"
 text = "Des entrées gratuites pour le Grand Final sont cachées chez nos lieux partenaires pendant la semaine."
@@ -170,6 +170,7 @@ title = "FAQ"
 [params.partners]
 eyebrow = "Merci à eux"
 title = "Partenaires"
+eyebrow_hover = "Merci"     # au survol d'un logo, le titre devient son nom et le surtitre ce texte
 
 [params.footer]
 about = "Association loi 1901 qui défend les bières libres et indépendantes à Bordeaux depuis 2015."
@@ -212,6 +213,10 @@ weight = 20
 name = "Soutenir le festival {annee} (cagnotte)"
 url = "https://www.helloasso.com/associations/blib/collectes/festival-blib-2027"
 weight = 30
+[[menus.follow]]
+name = "Adhérer à l'association"
+url = "/adherer/"
+weight = 40
 
 # Pied de page, colonne « Infos »
 [[menus.infos]]

@@ -20,9 +20,43 @@ function layoutNav() {
   requestAnimationFrame(() => header.classList.remove("is-measuring"));
 }
 new ResizeObserver(layoutNav).observe(inner);
+/* The header is fixed: the page keeps room for its exact height */
+new ResizeObserver(() => document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`)).observe(header);
 menu.addEventListener("click", e => {
   if (e.target.closest("a") && menu.matches(":popover-open")) menu.hidePopover();
 });
+
+/* ---- iPhone: the body scrolls (head.html), keep the place on back/forward ---- */
+if (document.documentElement.classList.contains("iphone")) {
+  const key = `scroll:${location.pathname}`;
+  const nav = performance.getEntriesByType("navigation")[0];
+  if (nav?.type === "back_forward" && !location.hash) document.body.scrollTop = Number(sessionStorage.getItem(key)) || 0;
+  addEventListener("pagehide", () => sessionStorage.setItem(key, document.body.scrollTop));
+}
+
+/* ---- Partners: the hovered logo's name replaces the title ---- */
+const partnerList = document.querySelector(".partners");
+/* Touch screens show the names under the logos instead (main.css) */
+if (partnerList?.querySelector(".partner--logo") && matchMedia("(hover: hover)").matches) {
+  const sec = partnerList.closest("section");
+  const title = sec.querySelector("h2");
+  const eyebrow = sec.querySelector(".eyebrow");
+  const base = { title: title.textContent, eyebrow: eyebrow?.textContent };
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const show = name => {
+    const text = name || base.title;
+    if (title.textContent === text) return;
+    title.textContent = text;
+    if (eyebrow) eyebrow.textContent = (name && sec.dataset.eyebrowHover) || base.eyebrow;
+    if (!still.matches) title.animate([{ translate: "0 .15em", opacity: .3 }, { translate: "0 0", opacity: 1 }],
+      { duration: 250, easing: "cubic-bezier(.3, 1.6, .5, 1)" });
+  };
+  const nameOf = e => e.target.closest(".partner--logo")?.querySelector("img")?.alt;
+  partnerList.addEventListener("pointerover", e => { const n = nameOf(e); if (n) show(n); });
+  partnerList.addEventListener("pointerleave", () => show());
+  partnerList.addEventListener("focusin", e => show(nameOf(e)));
+  partnerList.addEventListener("focusout", () => show());
+}
 
 /* ---- Countdown to params.start ---- */
 const countdown = document.getElementById("countdown");
