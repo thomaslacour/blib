@@ -56,7 +56,7 @@ marquee = ["Rencontres brasseurs", "Dégustations", "Tap take over", "Restaurati
 logo = "images/2027/logo-blib.webp"
 mascot = "images/2027/mascotte.webp"
 volunteer = "images/2027/bliby-hi.webp"
-poster = "images/2027/affiche.webp"     # image des partages (réseaux sociaux)
+poster = "images/2027/affiche.webp"     # l'affiche ; l'image des partages est générée avec le logo et la mascotte
 
 [params.tickets]
 url = "https://www.helloasso.com/associations/blib"

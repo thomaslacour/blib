@@ -17,6 +17,7 @@ Content and layout are separate. To update the site, edit only:
 | FAQ | `data/faq.yaml` |
 | Partners | drop a logo in `assets/images/partners/` (`scripts/trim_logo.py <file> <name> --partner [--clear]`); name, link and order in `data/partners.yaml` |
 | Long pages (prevention, gallery, legal…) | `content/` (Markdown) |
+| Image shown when the site is shared | generated at build time from the logo and the mascot: `themes/festival/layouts/partials/lib/share-image.html` |
 
 Dates are written once: texts use tokens such as `{semaine}`, `{final}` or `{au_lieu}`,
 replaced at build time (list at the top of `hugo.toml`). Changing `start`, `end` or the

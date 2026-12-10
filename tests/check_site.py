@@ -121,6 +121,8 @@ class Checker:
             items = re.findall(r"<li( hidden)?>", pick.group(2))
             shown = sum(1 for h in items if not h)
             self.check(shown == min(int(pick.group(1)), len(items)), f"exhibitors: {shown} past logos shown, expected {pick.group(1)}")
+        og = re.search(r'<meta property="og:image" content="[^"]*?(/images/[^"]+)"', self.home.html)
+        self.check(og and (self.public / og.group(1).lstrip("/")).exists(), "share image: og:image missing or not built")
         self.check(bool(week) == ('id="map"' in self.home.html), "map: shown without week events, or missing with them")
         files = len(list(Path("assets/images/partners").glob("*")))
         tiles = len(self.home.find("span", "partner--logo") + self.home.find("a", "partner--logo"))

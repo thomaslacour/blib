@@ -1,0 +1,22 @@
+{{- /*
+  Image shown when the site is shared (og:image), 1200×630, made at build time:
+  the logo and the mascot (params.images) on the page blue.
+  Returns the image resource, or false when a source image is missing.
+*/ -}}
+{{- $p := site.Params.images -}}
+{{- /* Logo and mascot are read from static/ (resources only come from assets/) */ -}}
+{{- $logo := false }}{{ $mascot := false -}}
+{{- with $p.logo }}{{ if fileExists (print "static/" .) }}{{ $logo = resources.FromString (print "share/" .) (readFile (print "static/" .)) }}{{ end }}{{ end -}}
+{{- with $p.mascot }}{{ if fileExists (print "static/" .) }}{{ $mascot = resources.FromString (print "share/" .) (readFile (print "static/" .)) }}{{ end }}{{ end -}}
+{{- $out := false -}}
+{{- if and $logo $mascot -}}
+  {{- /* Canvas: one transparent pixel of the logo, padded with the blue */ -}}
+  {{- $canvas := ($logo.Crop "1x1 TopLeft png").Filter (images.Padding 0 1199 629 0 "#5bb0fe") -}}
+  {{- $l := $logo.Resize "560x png" -}}
+  {{- $m := $mascot.Resize "x580 png" -}}
+  {{- $out = $canvas.Filter
+      (images.Overlay $l 80 (div (sub 630 $l.Height) 2))
+      (images.Overlay $m (sub 1150 $m.Width) 25)
+    | resources.Copy "images/share.png" -}}
+{{- end -}}
+{{- return $out -}}
