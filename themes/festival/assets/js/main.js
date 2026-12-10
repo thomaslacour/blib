@@ -20,9 +20,19 @@ function layoutNav() {
   requestAnimationFrame(() => header.classList.remove("is-measuring"));
 }
 new ResizeObserver(layoutNav).observe(inner);
+/* The header is fixed: the page keeps room for its exact height */
+new ResizeObserver(() => document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`)).observe(header);
 menu.addEventListener("click", e => {
   if (e.target.closest("a") && menu.matches(":popover-open")) menu.hidePopover();
 });
+
+/* ---- iPhone: the body scrolls (head.html), keep the place on back/forward ---- */
+if (document.documentElement.classList.contains("iphone")) {
+  const key = `scroll:${location.pathname}`;
+  const nav = performance.getEntriesByType("navigation")[0];
+  if (nav?.type === "back_forward" && !location.hash) document.body.scrollTop = Number(sessionStorage.getItem(key)) || 0;
+  addEventListener("pagehide", () => sessionStorage.setItem(key, document.body.scrollTop));
+}
 
 /* ---- Countdown to params.start ---- */
 const countdown = document.getElementById("countdown");
