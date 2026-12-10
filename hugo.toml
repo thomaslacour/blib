@@ -127,11 +127,11 @@ tbc = true
 
 [[params.final.prices]]
 label = "Prévente"
-price = "7 €"
+price = "... €"
 tbc = true
 [[params.final.prices]]
 label = "Sur place"
-price = "9 €"
+price = "... €"
 tbc = true
 [[params.final.prices]]
 label = "Moins de 18 ans"
