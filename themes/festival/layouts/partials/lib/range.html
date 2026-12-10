@@ -1,0 +1,20 @@
+{{- /*
+  A period between two dates, in French.
+  Args: from, to (time.Time), prefix (bool: adds "du"/"le")
+    12→18 April  → "12 au 18 avril"       (prefix: "du 12 au 18 avril")
+    28/04→02/05  → "28 avril au 2 mai"
+    one day      → "18 avril"             (prefix: "le 18 avril")
+*/ -}}
+{{- $d := dict "from" (partial "lib/date.html" (dict "t" .from "format" "day")) "to" (partial "lib/date.html" (dict "t" .to "format" "day")) -}}
+{{- $mFrom := partial "lib/date.html" (dict "t" .from "format" "month") -}}
+{{- $mTo := partial "lib/date.html" (dict "t" .to "format" "month") -}}
+{{- $prefix := .prefix | default false -}}
+{{- $out := "" -}}
+{{- if eq (.from.Format "2006-01-02") (.to.Format "2006-01-02") -}}
+  {{- $out = printf "%s%s %s" (cond $prefix "le " "") $d.to $mTo -}}
+{{- else if eq (.from.Format "2006-01") (.to.Format "2006-01") -}}
+  {{- $out = printf "%s%s au %s %s" (cond $prefix "du " "") $d.from $d.to $mTo -}}
+{{- else -}}
+  {{- $out = printf "%s%s %s au %s %s" (cond $prefix "du " "") $d.from $mFrom $d.to $mTo -}}
+{{- end -}}
+{{- return $out -}}

@@ -1,0 +1,8 @@
+{{- /* Home page: the poster, then the sections listed in params.sections, in that order. */ -}}
+{{ define "main" }}
+{{ partial "lib/validate.html" . }}
+{{ partial "home/hero.html" . }}
+{{ range site.Params.sections }}
+  {{ partial (printf "home/%s.html" .) $ }}
+{{ end }}
+{{ end }}

@@ -12,6 +12,11 @@ categories = [
 ]
 series = ["Festival BLIB"]
 layout = "beers"
+# Hidden page: only used on screens during the festival
+[_build]
+list = "never"
+[sitemap]
+disable = true
 +++
 
 {{< beers >}}

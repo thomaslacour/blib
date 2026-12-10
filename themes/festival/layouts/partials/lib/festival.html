@@ -1,0 +1,49 @@
+{{- /*
+  Everything derived from the hugo.toml dates, computed once per build.
+  Usage: {{ $f := partialCached "lib/festival.html" "festival" }}
+    $f.start, $f.end   first and last day
+    $f.days            every day, from start to end
+    $f.finalDays       the Grand Final days ([[params.final.days]])
+    $f.weekDays        the days before the Grand Final (empty if the festival is only the final)
+    $f.tokens          the tokens usable in texts, listed in hugo.toml
+*/ -}}
+{{- $p := site.Params -}}
+{{- $start := time.AsTime $p.start -}}
+{{- $end := time.AsTime $p.end -}}
+
+{{- $days := slice -}}
+{{- range seq 0 (int (div ($end.Sub $start).Hours 24)) }}{{ $days = $days | append ($start.AddDate 0 0 .) }}{{ end -}}
+
+{{- $finalDays := slice -}}
+{{- range $p.final.days }}{{ $finalDays = $finalDays | append (time.AsTime .date) }}{{ end -}}
+
+{{- /* The week: the days before the first Grand Final day */ -}}
+{{- $weekDays := slice -}}
+{{- range $days -}}
+  {{- if or (eq (len $finalDays) 0) (.Before (index $finalDays 0)) }}{{ $weekDays = $weekDays | append . }}{{ end -}}
+{{- end -}}
+
+{{- $tokens := dict
+  "annee"     (string $end.Year)
+  "annee_passee" (string (sub $end.Year 1))
+  "edition"   (string $p.edition)
+  "festival"  (partial "lib/range.html" (dict "from" $start "to" $end "prefix" true))
+  "nb_jours"  (string (len $days))
+  "lieu"      $p.final.venue
+  "au_lieu"   $p.final.at
+  "semaine"   ""
+  "final"     ""
+  "final_jours" ""
+  "final_le"    ""
+-}}
+{{- with $weekDays -}}
+  {{- $tokens = merge $tokens (dict "semaine" (partial "lib/range.html" (dict "from" (index . 0) "to" (index (last 1 .) 0) "prefix" true))) -}}
+{{- end -}}
+{{- with $finalDays -}}
+  {{- $tokens = merge $tokens (dict
+      "final"       (partial "lib/days.html" (dict "days" .))
+      "final_jours" (partial "lib/days.html" (dict "days" . "long" true))
+      "final_le"    (printf "%s %s" (cond (gt (len .) 1) "les" "le") (partial "lib/days.html" (dict "days" .)))) -}}
+{{- end -}}
+
+{{- return dict "start" $start "end" $end "days" $days "finalDays" $finalDays "weekDays" $weekDays "tokens" $tokens -}}

@@ -1,0 +1,12 @@
+{{- /* "Are you 18?" dialog, asked once per visitor (main.js). Enabled by params.age_gate. */ -}}
+<dialog class="age-gate" id="age-gate" aria-labelledby="age-title">
+  <img src="{{ "images/bliby_rond.png" | relURL }}" alt="" width="96" height="96" fetchpriority="low">
+  <h1 id="age-title">Tu as plus de 18 ans ?</h1>
+  <p>Ce site parle de bière artisanale. Pour le consulter, tu dois avoir l'âge légal de consommer de l'alcool.</p>
+  <form method="dialog">
+    <button class="btn btn--yellow" value="yes" autofocus>Oui, j'ai 18 ans</button>
+    <button class="btn" value="no">Non</button>
+  </form>
+  <p class="refused" id="age-refused" hidden>Reviens nous voir dans quelques années, Bliby t'attendra 🍺</p>
+  <small>{{ site.Params.health_warning }}</small>
+</dialog>

@@ -1,5 +1,76 @@
 # blib
 
+Site of the BLIB beer festival, [festivalbieresbordeaux.fr](https://festivalbieresbordeaux.fr/).
+Static site built with [Hugo](https://gohugo.io/), deployed on GitHub Pages at each push on `main`.
+
+## Update the content
+
+Content and layout are separate. To update the site, edit only:
+
+| What | Where |
+| --- | --- |
+| Dates, venue, prices, hours, every text of the home page, links | `hugo.toml` (commented in French) |
+| Order of the home sections, show or hide one | `hugo.toml`, `sections = [...]` |
+| Header and footer links | `hugo.toml`, `[[menus.main]]`, `[[menus.follow]]`, `[[menus.infos]]` |
+| Week programme | `data/programme.yaml` |
+| Exhibitors | `data/exhibitors.yaml`, logos in `static/images/logos/` |
+| FAQ, partners | `data/faq.yaml`, `data/partners.yaml` |
+| Long pages (prevention, gallery, legal…) | `content/` (Markdown) |
+
+Dates are written once: texts use tokens such as `{semaine}`, `{final}` or `{au_lieu}`,
+replaced at build time (list at the top of `hugo.toml`). Changing `start`, `end` or the
+Grand Final days updates every text, from a one-day final to a week-long festival.
+
+A list not announced yet (programme, exhibitors) shows a "Bientôt" box with its `empty` text.
+
+Add a logo: `python3 scripts/trim_logo.py logo.png name` trims its margins, writes
+`static/images/logos/name.webp` and prints the line for `data/exhibitors.yaml`.
+
+The tap list shown on screens during the festival is `/beers/` (`data/beers.yaml`), linked from nowhere.
+
+## Architecture
+
+```
+hugo.toml                 settings and texts (French comments)
+data/                     programme, exhibitors, FAQ, partners, beers
+content/                  Markdown pages
+static/                   images, favicons
+themes/festival/          the theme
+  assets/css/main.css     styles (poster colours, components)
+  assets/js/main.js       menu, programme filters, countdown, age gate
+  layouts/
+    _default/             page skeleton (baseof), content pages, lists
+    index.html            home: validation, poster, then params.sections
+    partials/lib/         helpers without markup: French dates, tokens, validation
+    partials/ui/          reusable components: section header, coming soon, card, logo…
+    partials/site/        head, header, footer, age gate, ticket bar
+    partials/home/        one file per home section
+layouts/                  site-specific pages (beers)
+scripts/                  favicons.py, trim_logo.py (Pillow)
+tests/                    check_site.py and test scenarios
+```
+
+- `partials/lib/festival.html` derives everything from the dates once per build
+  (days, week, Grand Final days, tokens); every template reads it.
+- `partials/lib/validate.html` checks `hugo.toml` and `data/` at build time: a wrong date,
+  an unknown event type or a missing logo stops the build with a message naming the file.
+- A home section is a partial in `partials/home/`; adding one means a new file and its name in `sections`.
+- No dependency besides Hugo; JavaScript only enhances (the page works without it).
+
+## Run and test
+
+```bash
+make site      # http://localhost:1313
+make test      # builds every scenario and checks the output
+make favicons  # favicons from static/images/bliby_rond.png
+```
+
+`make` runs Hugo in a container (Apple `container`, else podman) with the same version as CI;
+`make test HUGO=hugo` uses a local Hugo. CI runs `make test` before each deploy.
+
+Test scenarios (`tests/scenarios/`): the real data, 6 fake events (filters), a one-day festival,
+and invalid data that must stop the build.
+
 ## Help
 
 ### Setup git

@@ -1,0 +1,17 @@
+{{- /*
+  Confetti at pseudo-random but stable places (linear congruential generator).
+  Decorative: the container is aria-hidden.
+  Args: n (count), seed, clear (bool: keep the title column mostly free)
+*/ -}}
+{{- $colors := slice "var(--orange)" "var(--green)" "#c9c23a" "var(--orange)" "var(--green)" "var(--yellow)" -}}
+{{- $s := .seed -}}
+{{- range seq .n -}}
+  {{- $s = mod (add (mul $s 1103515245) 12345) 2147483648 }}{{ $x := mod (div $s 7) 100 -}}
+  {{- $s = mod (add (mul $s 1103515245) 12345) 2147483648 }}{{ $y := mod (div $s 7) 100 -}}
+  {{- $s = mod (add (mul $s 1103515245) 12345) 2147483648 }}{{ $w := add 14 (mod (div $s 7) 17) -}}
+  {{- $h := add 7 (mod (div $s 131) 7) -}}
+  {{- $r := sub (mod (div $s 977) 150) 75 -}}
+  {{- $d := div (mod (div $s 13) 60) 10.0 -}}
+  {{- if and $.clear (lt $x 45) (gt $y 10) (lt $y 85) }}{{ $x = add 45 (div (mul $x 55) 45) }}{{ end -}}
+  <i style="--x:{{ $x }}%;--y:{{ $y }}%;--w:{{ $w }}px;--h:{{ $h }}px;--c:{{ index $colors (mod . (len $colors)) | safeCSS }};--r:{{ $r }}deg;--d:-{{ $d }}s"></i>
+{{- end -}}

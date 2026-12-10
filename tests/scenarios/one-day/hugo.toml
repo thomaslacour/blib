@@ -1,0 +1,8 @@
+# Scenario "one-day": the festival is only a one-day Grand Final.
+[params]
+start = 2028-05-01
+end = 2028-05-01
+[params.final]
+[[params.final.days]]
+date = 2028-05-01
+hours = "12h – 22h"

@@ -1,0 +1,19 @@
+{{- /* Skeleton of every page. Each template fills the "main" block. */ -}}
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode | default "fr" }}">
+<head>
+{{ partial "site/head.html" . }}
+</head>
+<body>
+{{ if site.Params.age_gate }}{{ partial "site/age-gate.html" . }}{{ end }}
+{{ partial "site/header.html" . }}
+<main id="top">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "site/footer.html" . }}
+{{ partial "site/ticket-bar.html" . }}
+{{ with resources.Get "js/main.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{ end }}
+</body>
+</html>

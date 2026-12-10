@@ -1,0 +1,63 @@
+{{- /*
+  Programme: events of data/programme.yaml + Grand Final days of hugo.toml.
+  Without any week event: a "coming soon" box. Filtering is done by main.js.
+*/ -}}
+{{ $p := site.Params.programme -}}
+{{ $f := partialCached "lib/festival.html" "festival" -}}
+{{ $types := merge (site.Data.programme.types | default dict) (dict "final" "Grand Final") -}}
+
+{{ $events := slice -}}
+{{ range $e := site.Data.programme.events }}{{ with $e.date -}}
+  {{ $events = $events | append (merge $e (dict "day" (time.AsTime .))) -}}
+{{ end }}{{ end -}}
+{{ $hasWeek := gt (len $events) 0 -}}
+{{ $multi := gt (len site.Params.final.days) 1 -}}
+{{ range $i, $d := site.Params.final.days -}}
+  {{ $title := cond $multi (printf "Grand Final, jour %d" (add $i 1)) "Grand Final" -}}
+  {{ $events = $events | append (dict "day" (time.AsTime $d.date) "type" "final" "title" $title "venue" site.Params.final.venue "href" "#final" "time" $d.hours) -}}
+{{ end -}}
+{{ $events = sort $events "day" -}}
+
+<section class="sec sec--white" id="programme" aria-labelledby="prog-title">
+  <div class="wrap">
+    {{ partial "ui/section-head.html" (dict "p" $p "id" "prog-title") }}
+    {{ if $hasWeek }}
+    <form class="filters" id="filters" aria-controls="events" hidden>
+      <fieldset>
+        <legend>Jour</legend>
+        <div class="chips">
+          <button type="button" class="chip-all" aria-pressed="true">Tous</button>
+          {{ range $f.days -}}
+          <label class="chip"><input type="checkbox" name="day" value="{{ .Format "2006-01-02" }}" checked><span>{{ partial "lib/date.html" (dict "t" . "format" "short") }}<small>{{ .Day }}</small></span></label>
+          {{ end }}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Type d'événement</legend>
+        <div class="chips">
+          <button type="button" class="chip-all" aria-pressed="true">Tous</button>
+          {{ range $key, $label := $types }}{{ if ne $key "final" -}}
+          <label class="chip"><input type="checkbox" name="type" value="{{ $key }}" checked><span>{{ $label }}</span></label>
+          {{ end }}{{ end -}}
+          {{ if site.Params.final.days }}<label class="chip"><input type="checkbox" name="type" value="final" checked><span>{{ index $types "final" }}</span></label>{{ end }}
+        </div>
+      </fieldset>
+    </form>
+    {{ else }}
+    {{ partial "ui/soon.html" (dict "text" $p.empty "days" $f.days) }}
+    {{ end }}
+
+    {{ with site.Params.golden_ticket }}{{ if .enable }}
+    <aside class="golden-ticket" aria-label="{{ .title }}">
+      <p><b>{{ .title }}</b> · {{ partial "lib/text.html" .text }}</p>
+    </aside>
+    {{ end }}{{ end }}
+
+    {{ if $hasWeek }}
+    <p class="result-count" id="result-count" role="status" data-one="événement" data-many="événements" data-none="Aucun événement pour ces filtres.">{{ len $events }} événements</p>
+    <ul class="events" id="events">
+      {{ range $events }}{{ partial "ui/event.html" (dict "e" . "types" $types) }}{{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</section>

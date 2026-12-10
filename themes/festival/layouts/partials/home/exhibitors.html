@@ -1,0 +1,28 @@
+{{- /*
+  Exhibitors from data/exhibitors.yaml whose years contain the festival year.
+  Until one is announced: a "coming soon" box, then past_count logos picked at
+  random among last year's brewers (food stands left out) (main.js picks them on each visit; without
+  JavaScript the first ones show).
+*/ -}}
+{{ $p := site.Params.exhibitors -}}
+{{ $f := partialCached "lib/festival.html" "festival" -}}
+{{ $current := where site.Data.exhibitors "years" "intersect" (slice $f.end.Year) -}}
+{{ $past := where site.Data.exhibitors "years" "intersect" (slice (sub $f.end.Year 1)) -}}
+{{ $past = where (where $past "kind" "brasserie") "logo" "!=" nil -}}
+{{ $count := $p.past_count | default 12 -}}
+<section class="sec sec--white" id="exposants" aria-labelledby="expo-title">
+  <div class="wrap">
+    {{ partial "ui/section-head.html" (dict "p" $p "id" "expo-title" "lead" (cond (gt (len $current) 0) $p.lead "")) }}
+    {{ if $current }}
+    <ul class="logos reveal">{{ range $current }}<li>{{ partial "ui/logo.html" . }}</li>{{ end }}</ul>
+    {{ else }}
+    {{ partial "ui/soon.html" (dict "text" $p.empty) }}
+    {{ with $past }}
+    {{ with $p.past }}<p class="logos-label">{{ partial "lib/text.html" . }}</p>{{ end }}
+    <ul class="logos reveal" data-pick="{{ $count }}">
+      {{ range $i, $e := . }}<li{{ if ge $i $count }} hidden{{ end }}>{{ partial "ui/logo.html" $e }}</li>{{ end }}
+    </ul>
+    {{ end }}
+    {{ end }}
+  </div>
+</section>

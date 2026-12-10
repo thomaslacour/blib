@@ -1,0 +1,12 @@
+{{- /* List of the pages of a section. */ -}}
+{{ define "main" }}
+<div class="page-hero"><div class="wrap"><h1 class="display">{{ .Title }}</h1></div></div>
+<div class="prose">
+  <div class="wrap">
+    {{ .Content }}
+    <ul class="page-list">
+      {{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+    </ul>
+  </div>
+</div>
+{{ end }}

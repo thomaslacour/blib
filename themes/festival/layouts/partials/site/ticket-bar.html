@@ -1,0 +1,5 @@
+{{- /* Ticket bar stuck to the bottom of the screen, mobile only (see main.css). */ -}}
+<div class="ticket-bar">
+  <p>{{ partial "lib/text.html" site.Params.tickets.bar }}</p>
+  <a class="btn btn--yellow" href="{{ site.Params.tickets.url }}">{{ site.Params.tickets.label }}</a>
+</div>

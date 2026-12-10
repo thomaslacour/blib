@@ -1,0 +1,6 @@
+# Scenario "invalid": an unknown type and a date outside the festival.
+types:
+  tto: Tap take over
+events:
+  - { date: 2027-04-13, type: concert, title: "Type inconnu", venue: "Bar" }
+  - { date: 2027-05-01, type: tto, title: "Hors festival", venue: "Bar" }

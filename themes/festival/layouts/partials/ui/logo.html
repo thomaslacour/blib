@@ -1,0 +1,21 @@
+{{- /*
+  Exhibitor logo. Its width follows the file's aspect ratio (--r) so that all
+  logos look the same size (see .logos in main.css).
+  Args: one exhibitor of data/exhibitors.yaml (name, logo, link)
+*/ -}}
+{{- $img := "" -}}
+{{- with .logo -}}
+  {{- $ratio := 1.0 }}{{ $size := "" -}}
+  {{- if not (strings.HasSuffix . ".svg") -}}
+    {{- with imageConfig (path.Join "static" .) -}}
+      {{- $ratio = div (float .Width) .Height }}{{ $size = printf ` width="%d" height="%d"` .Width .Height -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $img = printf `<img src="%s" alt=""%s style="--r:%.3f" loading="lazy">` (relURL .) $size $ratio -}}
+{{- end -}}
+{{- $name := printf `<span class="name">%s</span>` (.name | htmlEscape) -}}
+{{- with .link -}}
+{{ printf `<a class="logo" href="%s">%s%s</a>` (. | htmlEscape) $img $name | safeHTML }}
+{{- else -}}
+{{ printf `<div class="logo">%s%s</div>` $img $name | safeHTML }}
+{{- end -}}

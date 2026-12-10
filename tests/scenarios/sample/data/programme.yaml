@@ -1,0 +1,14 @@
+# Scenario "sample": fake events, never published.
+types:
+  tto: Tap take over
+  rencontre: Rencontre
+  visite: Visite
+  atelier: Atelier
+  quiz: Quiz
+events:
+  - { date: 2027-04-12, type: rencontre, title: "Rencontre Test A", venue: "Bar Test 1" }
+  - { date: 2027-04-12, type: visite, title: "Visite Test B", venue: "Brasserie Test", time: "17h-19h", booking: true }
+  - { date: 2027-04-13, type: tto, title: "TTO Test C", venue: "Bar Test 2" }
+  - { date: 2027-04-14, type: quiz, title: "Quiz Test D", venue: "Bar Test 3", time: "20h" }
+  - { date: 2027-04-16, type: atelier, title: "Atelier Test E", venue: "Cave Test", booking: "https://example.org/resa" }
+  - { date: 2027-04-16, type: tto, title: "TTO Test F", venue: "Bar Test 2", link: "https://example.org/" }

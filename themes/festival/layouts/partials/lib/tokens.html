@@ -1,0 +1,9 @@
+{{- /*
+  Replaces the {final}, {lieu}… tokens of a text (see lib/festival.html) and adds
+  the French non-breaking spaces before : ; ! ? ». Returns a string.
+*/ -}}
+{{- $s := string . -}}
+{{- range $key, $value := (partialCached "lib/festival.html" "festival").tokens -}}
+  {{- $s = replace $s (printf "{%s}" $key) $value -}}
+{{- end -}}
+{{- return replaceRE ` ([:;!?»])` " $1" $s -}}

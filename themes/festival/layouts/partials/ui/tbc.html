@@ -1,0 +1,7 @@
+{{- /*
+  A value that may still be "à confirmer" (tbc = true in hugo.toml): dotted underline.
+  Args: value (text), tbc (bool), tag (element, span by default)
+*/ -}}
+{{- $tag := .tag | default "span" -}}
+{{- $attrs := cond (.tbc | default false) ` class="tbc" title="À confirmer"` "" -}}
+{{- printf "<%s%s>%s</%s>" $tag $attrs (partial "lib/text.html" .value) $tag | safeHTML -}}

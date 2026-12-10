@@ -1,0 +1,21 @@
+{{- /* Footer: about text, [[menus.follow]] and [[menus.infos]], contact. */ -}}
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>{{ site.Title }}</h2>
+        <p>{{ partial "lib/text.html" site.Params.footer.about }}</p>
+      </div>
+      <div>
+        <h2>Suivre</h2>
+        {{ partial "ui/menu.html" (dict "menu" site.Menus.follow) }}
+      </div>
+      <div>
+        <h2>Infos</h2>
+        {{ partial "ui/menu.html" (dict "menu" site.Menus.infos) }}
+        <p>{{ site.Params.email }}</p>
+      </div>
+    </div>
+    <p class="legal">{{ site.Params.health_warning }}</p>
+  </div>
+</footer>

@@ -1,0 +1,21 @@
+{{- /*
+  Formats a date in French.
+  Args: t (time.Time), format:
+    "day"     → "17" (or "1er")
+    "short"   → "Sam"
+    "weekday" → "samedi"
+    "month"   → "avril"
+    "long"    → "samedi 17 avril"
+  Returns a string.
+*/ -}}
+{{- $fr := partialCached "lib/fr.html" "fr" -}}
+{{- $t := .t -}}
+{{- $day := cond (eq $t.Day 1) "1er" (string $t.Day) -}}
+{{- $month := index $fr.months (sub (int $t.Month) 1) -}}
+{{- $out := $day -}}
+{{- if eq .format "short" }}{{ $out = index $fr.short (int $t.Weekday) }}
+{{- else if eq .format "weekday" }}{{ $out = index $fr.days (int $t.Weekday) }}
+{{- else if eq .format "month" }}{{ $out = $month }}
+{{- else if eq .format "long" }}{{ $out = printf "%s %s %s" (index $fr.days (int $t.Weekday)) $day $month }}
+{{- end -}}
+{{- return $out -}}

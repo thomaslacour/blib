@@ -1,0 +1,40 @@
+{{- /* The poster: title, computed dates, Grand Final tag, buttons, mascot, confetti, ribbon. */ -}}
+{{ $p := site.Params -}}
+{{ $f := partialCached "lib/festival.html" "festival" -}}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="confetti" aria-hidden="true">{{ partial "ui/confetti.html" (dict "n" 42 "seed" 2027 "clear" true) }}</div>
+  <div class="wrap hero-grid">
+    <div class="hero-title">
+      <h1 id="hero-title" class="display">
+        {{ range $i, $line := $p.hero.title }}<span class="l{{ add $i 1 }}">{{ $line }}</span> {{ end }}
+      </h1>
+      <p class="hero-dates">
+        <time datetime="{{ $f.start.Format "2006-01-02" }}">{{ partial "lib/range.html" (dict "from" $f.start "to" $f.end) }} {{ $f.end.Year }}</time>
+        <span class="countdown" id="countdown" data-start="{{ $f.start.Format "2006-01-02T00:00:00-07:00" }}" hidden><span class="visually-hidden">dans </span>J-<b></b><span class="visually-hidden"> jours</span></span>
+      </p>
+      {{ with $p.hero.tag }}
+      <div class="final-tag">
+        <strong>{{ partial "lib/text.html" .title }}</strong>
+        <span>{{ partial "lib/text.html" .text }}</span>
+      </div>
+      {{ end }}
+      <div class="hero-ctas">
+        <a class="btn btn--yellow" href="{{ $p.tickets.url }}">🎟️ {{ $p.tickets.label }}</a>
+        {{ if in $p.sections "programme" }}<a class="btn" href="#programme">{{ $p.hero.programme_button }}</a>{{ end }}
+      </div>
+    </div>
+    <div class="hero-art">
+      <img class="mascot" src="{{ $p.images.mascot | relURL }}" alt="{{ $p.hero.mascot_alt }}" width="800" height="1115" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+{{ with $p.marquee }}
+<div class="marquee" role="presentation">
+  <div class="marquee-track">
+    {{ range slice false true }}
+    <ul{{ if . }} aria-hidden="true"{{ end }}>{{ range $p.marquee }}<li>{{ . }}</li>{{ end }}</ul>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

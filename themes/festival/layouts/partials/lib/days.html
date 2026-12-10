@@ -1,0 +1,22 @@
+{{- /*
+  A list of days, in French.
+  Args: days (slice of time.Time), long (bool: with the weekday name)
+    → "17 & 18 avril", "samedi 17 & dimanche 18 avril", "16, 17 & 18 avril",
+      "30 avril & 1er mai", "samedi 18 avril"
+*/ -}}
+{{- $first := index .days 0 -}}
+{{- $sameMonth := true -}}
+{{- range .days }}{{ if ne (.Format "2006-01") ($first.Format "2006-01") }}{{ $sameMonth = false }}{{ end }}{{ end -}}
+{{- $parts := slice -}}
+{{- range .days -}}
+  {{- $p := partial "lib/date.html" (dict "t" . "format" "day") -}}
+  {{- if $.long }}{{ $p = printf "%s %s" (partial "lib/date.html" (dict "t" . "format" "weekday")) $p }}{{ end -}}
+  {{- if not $sameMonth }}{{ $p = printf "%s %s" $p (partial "lib/date.html" (dict "t" . "format" "month")) }}{{ end -}}
+  {{- $parts = $parts | append $p -}}
+{{- end -}}
+{{- $out := index $parts 0 -}}
+{{- if gt (len $parts) 1 -}}
+  {{- $out = printf "%s & %s" (delimit (first (sub (len $parts) 1) $parts) ", ") (index (last 1 $parts) 0) -}}
+{{- end -}}
+{{- if $sameMonth }}{{ $out = printf "%s %s" $out (partial "lib/date.html" (dict "t" $first "format" "month")) }}{{ end -}}
+{{- return $out -}}

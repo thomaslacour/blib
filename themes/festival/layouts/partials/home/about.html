@@ -1,0 +1,13 @@
+{{- /* About and key figures: [params.about] and [[params.about.figures]]. */ -}}
+{{ $p := site.Params.about -}}
+<section class="sec sec--blue sec--after-hero" aria-labelledby="about-title">
+  <div class="confetti confetti--spill" aria-hidden="true">{{ partial "ui/confetti.html" (dict "n" 30 "seed" 42) }}</div>
+  <div class="wrap reveal">
+    {{ partial "ui/section-head.html" (dict "p" $p "id" "about-title" "class" "sec-head--about") }}
+    {{ with $p.figures }}
+    <div class="figures">
+      {{ range . }}<div class="figure"><b>{{ partial "lib/text.html" .value }}</b> {{ partial "lib/text.html" .label }}</div>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>

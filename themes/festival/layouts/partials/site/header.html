@@ -1,0 +1,16 @@
+{{- /* Header: logo, [[menus.main]] (inline when it fits, popover otherwise), tickets. */ -}}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="{{ "/" | relURL }}">
+      <img src="{{ site.Params.images.logo | relURL }}" alt="{{ site.Title }}" width="1006" height="282">
+    </a>
+    <nav class="site-nav" aria-label="Principale">
+      <button class="menu-button" type="button" popovertarget="site-menu" aria-controls="site-menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Menu</span>
+      </button>
+      {{ partial "ui/menu.html" (dict "menu" site.Menus.main "attrs" `id="site-menu" class="site-menu" popover="auto"`) }}
+      <a class="btn btn--yellow cta-small" href="{{ site.Params.tickets.url }}">{{ site.Params.tickets.header }}</a>
+    </nav>
+  </div>
+</header>

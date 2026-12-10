@@ -1,0 +1,12 @@
+{{- /* Call for volunteers: [params.volunteer]. */ -}}
+{{ $p := site.Params.volunteer -}}
+<section class="sec sec--yellow" id="benevoles" aria-labelledby="vol-title">
+  <div class="wrap band reveal">
+    <div>
+      {{ partial "ui/section-head.html" (dict "p" (dict "eyebrow" $p.eyebrow "title" $p.title) "id" "vol-title") }}
+      <p class="lead">{{ partial "lib/text.html" $p.lead }}</p>
+      <a class="btn btn--ink" href="{{ $p.url }}">{{ $p.button }}</a>
+    </div>
+    <img src="{{ site.Params.images.volunteer | relURL }}" alt="" loading="lazy" width="575" height="800">
+  </div>
+</section>

@@ -1,0 +1,21 @@
+# Week programme. The Grand Final days come from hugo.toml ([[params.final.days]]).
+#
+# Event types: key used below → label shown on the filter chips and badges
+types:
+  tto: Tap take over
+  rencontre: Rencontre
+  visite: Visite
+  atelier: Atelier
+  quiz: Quiz
+  accord: Accord bières & mets
+
+# One block per event. Only date, type, title and venue are required.
+#   date: 2027-04-12            between params.start and params.end
+#   type: tto                   a key from `types`
+#   title: "TTO Azimut"
+#   venue: "Quinte et Sens"
+#   map: "https://maps.app.goo.gl/…"   optional, else a Google Maps search on the venue
+#   time: "17h-19h"             optional
+#   booking: true               optional, shows "Sur réservation" (or a URL to the booking page)
+#   link: "https://…"           optional, link on the title (brewery, Instagram post…)
+events: []

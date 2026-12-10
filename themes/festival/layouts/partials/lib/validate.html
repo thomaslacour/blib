@@ -1,0 +1,33 @@
+{{- /*
+  Checks hugo.toml and data/ at build time. An error stops the build with a
+  message naming the file to fix. Called once, by index.html.
+*/ -}}
+{{- $f := partialCached "lib/festival.html" "festival" -}}
+{{- $range := printf "%s → %s" ($f.start.Format "2006-01-02") ($f.end.Format "2006-01-02") -}}
+{{- $inRange := dict -}}
+{{- range $f.days }}{{ $inRange = merge $inRange (dict (.Format "2006-01-02") true) }}{{ end -}}
+
+{{- if $f.start.After $f.end }}{{ errorf "hugo.toml: start is after end (%s)" $range }}{{ end -}}
+{{- range $f.finalDays -}}
+  {{- if not (index $inRange (.Format "2006-01-02")) }}{{ errorf "hugo.toml: Grand Final day %s is outside the festival (%s)" (.Format "2006-01-02") $range }}{{ end -}}
+{{- end -}}
+{{- range site.Params.sections -}}
+  {{- if not (templates.Exists (printf "partials/home/%s.html" .)) }}{{ errorf "hugo.toml: unknown section %q, see themes/festival/layouts/partials/home/" . }}{{ end -}}
+{{- end -}}
+
+{{- $types := site.Data.programme.types | default dict -}}
+{{- range $i, $e := site.Data.programme.events -}}
+  {{- range slice "date" "type" "title" "venue" -}}
+    {{- if not (index $e .) }}{{ errorf "data/programme.yaml: event #%d has no %q" (add $i 1) . }}{{ end -}}
+  {{- end -}}
+  {{- with $e.type }}{{ if not (index $types .) }}{{ errorf "data/programme.yaml: unknown type %q (%s), add it to types" . $e.title }}{{ end }}{{ end -}}
+  {{- with $e.date }}{{ if not (index $inRange ((time.AsTime .).Format "2006-01-02")) }}{{ errorf "data/programme.yaml: %q is outside the festival (%s)" $e.title $range }}{{ end }}{{ end -}}
+{{- end -}}
+
+{{- range site.Data.exhibitors -}}
+  {{- if not .name }}{{ errorf "data/exhibitors.yaml: an exhibitor has no name" }}{{ end -}}
+  {{- if not (in (slice "brasserie" "food") .kind) }}{{ errorf "data/exhibitors.yaml: %s, kind must be brasserie or food" .name }}{{ end -}}
+  {{- with .logo }}{{ if not (fileExists (path.Join "static" .)) }}{{ errorf "data/exhibitors.yaml: logo static/%s not found" . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- range site.Data.faq }}{{ if not (and .q .a) }}{{ errorf "data/faq.yaml: each question needs q and a" }}{{ end }}{{ end -}}
+{{- range site.Data.partners }}{{ if not .name }}{{ errorf "data/partners.yaml: a partner has no name" }}{{ end }}{{ end -}}

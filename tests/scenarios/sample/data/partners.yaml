@@ -1,0 +1,4 @@
+# Scenario "sample": one partner with a link, one without.
+- name: Partenaire Test Lien
+  link: "https://example.org/"
+- name: Partenaire Test

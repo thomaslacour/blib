@@ -1,0 +1,9 @@
+{{- /*
+  French day and month names.
+  Usage: {{ $fr := partialCached "lib/fr.html" "fr" }} then index $fr.days (int .Weekday)
+*/ -}}
+{{- return dict
+  "days"   (slice "dimanche" "lundi" "mardi" "mercredi" "jeudi" "vendredi" "samedi")
+  "short"  (slice "Dim" "Lun" "Mar" "Mer" "Jeu" "Ven" "Sam")
+  "months" (slice "janvier" "février" "mars" "avril" "mai" "juin" "juillet" "août" "septembre" "octobre" "novembre" "décembre")
+-}}

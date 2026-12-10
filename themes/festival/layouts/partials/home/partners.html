@@ -1,0 +1,12 @@
+{{- /* Partners from data/partners.yaml; with a link, the pill becomes a link. */ -}}
+{{ $p := site.Params.partners -}}
+<section class="sec sec--white" aria-labelledby="part-title">
+  <div class="wrap">
+    {{ partial "ui/section-head.html" (dict "p" $p "id" "part-title" "class" "sec-head--small") }}
+    <ul class="partners">
+      {{ range $partner := site.Data.partners }}
+      <li>{{ with .link }}<a class="partner" href="{{ . }}">{{ $partner.name }}</a>{{ else }}<span class="partner">{{ .name }}</span>{{ end }}</li>
+      {{ end }}
+    </ul>
+  </div>
+</section>

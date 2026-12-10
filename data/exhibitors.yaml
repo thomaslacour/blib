@@ -1,0 +1,613 @@
+# Exhibitors of the Grand Final: brewers and food.
+#
+# - name (required), link: shown on the site; place: kept for reference
+# - logo: path under static/, made with scripts/trim_logo.py so logos look the same size
+# - kind: brasserie | food
+# - years: years they take part in, e.g. [2026, 2027]; the home page shows the
+#   exhibitors of the festival year, or until there is one, a "coming soon" box
+#   and a random pick of last year's exhibitors (params.exhibitors.past_count)
+#
+# Add a new exhibitor by copying a block. Never delete old ones: just leave their years.
+
+
+- name: "Azimut"
+  place: "Bordeaux (33)"
+  kind: brasserie
+  link: "https://www.azimutbrasserie.com/"
+  logo: "images/logos/azimut.webp"
+  years: [2026]
+
+- name: "Bee King"
+  place: "Saint Priest (69)"
+  kind: brasserie
+  link: "https://www.beeking.fr/"
+  logo: "images/logos/beeking.png"
+  years: []
+
+- name: "Moustous"
+  place: "Cours-les-Bains (33)"
+  kind: brasserie
+  link: "https://www.facebook.com/FermeBrasserieMoustous"
+  logo: "images/logos/moustous.png"
+  years: []
+
+- name: "KAPSYL"
+  place: "Chambray-lés-Tours (37)"
+  kind: brasserie
+  link: "https://www.instagram.com/brasseriekapsyl/"
+  logo: "images/logos/kapsyl.png"
+  years: []
+
+- name: "Jukebox"
+  place: "Cognac (16)"
+  kind: brasserie
+  link: "https://brasseriejukebox.com/"
+  logo: "images/logos/jukebox.webp"
+  years: [2026]
+
+- name: "Effet Papillon"
+  place: "Mérignac (33)"
+  kind: brasserie
+  link: "https://www.brasserieffetpapillon.com/"
+  logo: "images/logos/pap.webp"
+  years: []
+
+- name: "Maison PIP"
+  place: "Bègles (33)"
+  kind: brasserie
+  link: "https://maisonpip.com/"
+  logo: "images/logos/pip.png"
+  years: []
+
+- name: "La Gang"
+  place: "Biscarosse (40)"
+  kind: brasserie
+  link: "https://lagang.fr/"
+  logo: "images/logos/gang.webp"
+  years: [2026]
+
+- name: "Rosny"
+  place: "Seignoss (40)"
+  kind: brasserie
+  link: "https://www.rosny-beer.com/"
+  logo: "images/logos/rosny.png"
+  years: []
+
+- name: "Sidras"
+  place: "Nantes (44)"
+  kind: brasserie
+  link: "https://www.sidras.fr/"
+  logo: "images/logos/sidras.png"
+  years: []
+
+- name: "Mūrbūdu"
+  place: "Letonie"
+  kind: brasserie
+  link: "https://www.murbuduveikals.lv/"
+  logo: "images/logos/murbudu.png"
+  years: []
+
+- name: "La Galotière"
+  place: "Crouttes (61)"
+  kind: brasserie
+  link: "https://www.lagalotiere.fr/"
+  logo: "images/logos/galotiere.webp"
+  years: []
+
+- name: "Zebra"
+  place: "Preignac (33)"
+  kind: brasserie
+  link: "https://brasseriezebra.fr/"
+  logo: "images/logos/zebra.webp"
+  years: []
+
+- name: "Burdigala"
+  place: "Gradignan (33)"
+  kind: brasserie
+  link: "https://www.bieredebordeaux.com/"
+  logo: "images/logos/burdigala.webp"
+  years: [2026]
+
+- name: "Le bercail WUB"
+  place: "St-Magne-de-Castillon (33)"
+  kind: brasserie
+  link: "https://lebercail-wub.fr/"
+  logo: "images/logos/wub.png"
+  years: []
+
+- name: "Brasseurs Cueilleurs"
+  place: "Landrais (17)"
+  kind: brasserie
+  link: "https://brasseurscueilleurs.fr/"
+  logo: "images/logos/cueilleurs.png"
+  years: []
+
+- name: "DWYN"
+  place: "Montagny (67)"
+  kind: brasserie
+  link: "https://www.dwynbrewing.com/"
+  logo: "images/logos/dwyn.png"
+  years: []
+
+- name: "Arcka"
+  place: "Gières (38)"
+  kind: brasserie
+  link: "https://brasserie-arcka.fr/"
+  logo: "images/logos/arcka.svg"
+  years: []
+
+- name: "Bam"
+  place: "Périgueux (24)"
+  kind: brasserie
+  link: "https://www.bam-brasserie.fr/"
+  logo: "images/logos/bam.webp"
+  years: []
+
+- name: "Blind Pigs"
+  place: "Pau (64)"
+  kind: brasserie
+  link: "https://www.blindpigs.fr/"
+  logo: "images/logos/blindpigs.png"
+  years: []
+
+- name: "Blue Coast"
+  place: "Nice (06)"
+  kind: brasserie
+  link: "https://bluecoastbrewing.com/"
+  logo: "images/logos/bluecoast.jpeg"
+  years: []
+
+- name: "Boerenerf"
+  place: "Belgique"
+  kind: brasserie
+  link: "https://www.boerenerf.bio/"
+  logo: "images/logos/boerenerf.png"
+  years: []
+
+- name: "Bruel"
+  place: "Tarnos (40)"
+  kind: brasserie
+  link: "https://brasseriebruel.fr/"
+  logo: "images/logos/bruel.png"
+  years: []
+
+- name: "Brunack"
+  place: "Assac-sur-Vienne (16)"
+  kind: brasserie
+  link: "https://brunack.com/"
+  logo: "images/logos/brunack.png"
+  years: []
+
+- name: "Chubby Brew"
+  place: "Bouafle (78)"
+  kind: brasserie
+  link: "https://www.instagram.com/chubbybrewing/"
+  logo: "images/logos/chubbybrew.webp"
+  years: [2026]
+
+- name: "Drunk Beard"
+  place: "Morrens, Suisse"
+  kind: brasserie
+  link: "https://drunkbeard.ch/"
+  logo: "images/logos/drunkbeard.webp"
+  years: []
+
+- name: "Fauve"
+  place: "Montpellier (34)"
+  kind: brasserie
+  link: "https://fauvebiere.com/"
+  logo: "images/logos/fauve.webp"
+  years: []
+
+- name: "Fusion"
+  place: "Bourgbarré (35)"
+  kind: brasserie
+  link: "https://www.instagram.com/fusionbrasserie_/"
+  logo: "images/logos/fusion.png"
+  years: []
+
+- name: "Gekko"
+  place: "Tourrettes (83)"
+  kind: brasserie
+  link: "https://www.gekkobeers.com/"
+  logo: "images/logos/gekko.png"
+  years: []
+
+- name: "Gentlemen Pirates"
+  place: "Nantes (44)"
+  kind: brasserie
+  link: "https://gentlemenpirates.my.canva.site/"
+  logo: "images/logos/pirates.webp"
+  years: [2026]
+
+- name: "Hoodo"
+  place: "Tarare (69)"
+  kind: brasserie
+  link: "https://hoodo.fr/"
+  logo: "images/logos/hoodo.png"
+  years: []
+
+- name: "Horla"
+  place: "Grand-Champ (56)"
+  kind: brasserie
+  link: "https://www.facebook.com/microbrasseriehorla/"
+  logo: "images/logos/horla.png"
+  years: []
+
+- name: "Juliens B.Ale"
+  place: "Blanquefort (33)"
+  kind: brasserie
+  link: "https://brasserie-juliens.fr/biere-b-ale/"
+  logo: "images/logos/bale.png"
+  years: []
+
+- name: "L'Instant"
+  place: "Pontault-Combo (77)"
+  kind: brasserie
+  link: "https://bieres-linstant.fr/"
+  logo: "images/logos/linstant.png"
+  years: []
+
+- name: "La Bestiole"
+  place: "Saint-Barthélemy-d'Anjou (49)"
+  kind: brasserie
+  link: "https://www.brasserielabestiole.fr/"
+  logo: "images/logos/bestiole.png"
+  years: []
+
+- name: "Piggy"
+  place: "Liverdun (54)"
+  kind: brasserie
+  link: "https://thepiggybrewingcompany.com/"
+  logo: "images/logos/piggy.png"
+  years: []
+
+- name: "La Superbe"
+  place: "Anglet (64)"
+  kind: brasserie
+  link: "https://www.lasuperbe.fr/"
+  logo: "images/logos/lasuperbe.png"
+  years: []
+
+- name: "La Chouette"
+  place: "St-Jean-de-Muzols (64)"
+  kind: brasserie
+  link: "https://www.instagram.com/la_chouette_brasserie/"
+  logo: "images/logos/lachouette.png"
+  years: []
+
+- name: "Smash"
+  place: "Rennes (35)"
+  kind: brasserie
+  link: "https://smash.bzh/"
+  logo: "images/logos/smash.png"
+  years: []
+
+- name: "Sauvage"
+  place: "St-Jacues-de-la-Lande (35)"
+  kind: brasserie
+  link: "https://www.brasseriesauvage.co/"
+  logo: "images/logos/sauvage.jpg"
+  years: []
+
+- name: "Nautile"
+  place: "Rezé (44)"
+  kind: brasserie
+  link: "https://brasserienautile.com/"
+  logo: "images/logos/nautile.webp"
+  years: []
+
+- name: "Sake Chevalier"
+  place: "Capbreton (40)"
+  kind: brasserie
+  link: "https://www.brasseriechevalier.com/"
+  logo: "images/logos/sakechevalier.png"
+  years: []
+
+- name: "Little Atlantique"
+  place: "Nantes (44)"
+  kind: brasserie
+  link: "https://little-atlantique-brewery.fr/"
+  logo: "images/logos/littleatlantique.png"
+  years: []
+
+- name: "Noktua Brama"
+  place: "Saint-Estèphe (33)"
+  kind: brasserie
+  link: "https://www.facebook.com/p/Micro-brasserie-Noktua-Brama-61565516728876/"
+  logo: "images/logos/noktuabrama.webp"
+  years: [2026]
+
+- name: "La Fracasse Coquille"
+  place: "Libourne (33)"
+  kind: brasserie
+  link: "https://la-fracasse-coquille.fr/"
+  logo: "images/logos/fracasse.webp"
+  years: [2026]
+
+- name: "La Tute"
+  place: "Nousty (64)"
+  kind: brasserie
+  link: "http://bieres-lagrange.fr/"
+  logo: "images/logos/latute.png"
+  years: []
+
+- name: "Salama"
+  place: "Finlande"
+  kind: brasserie
+  link: "https://www.salamabrewing.com/"
+  logo: "images/logos/salama.png"
+  years: []
+
+- name: "Landberry"
+  place: "Anglet (64)"
+  kind: brasserie
+  link: "https://landberry.fr/"
+  logo: "images/logos/landberry.webp"
+  years: [2026]
+
+- name: "Pyraser"
+  place: "Allemagne"
+  kind: brasserie
+  link: "https://www.pyraser.de/"
+  logo: "images/logos/pyraser.svg"
+  years: []
+
+- name: "La P'tite Maiz"
+  place: "Notre-Dame-D'Oé (37)"
+  kind: brasserie
+  link: "https://www.laptitemaiz.com/"
+  logo: "images/logos/maiz.png"
+  years: []
+
+- name: "Borinage"
+  place: "Belgique"
+  kind: brasserie
+  link: "https://brasserieduborinage.be/"
+  logo: "images/logos/borinage.png"
+  years: []
+
+- name: "Bouillant"
+  place: "Fleurey-sur-Ouche (21)"
+  kind: brasserie
+  link: "https://brasseriebouillant.fr/"
+  logo: "images/logos/bouillant.png"
+  years: []
+
+- name: "Bouquier"
+  place: "Ludon-Médoc (33)"
+  kind: brasserie
+  link: "https://www.azatobu.com/bouquier/"
+  logo: "images/logos/bouquier.png"
+  years: []
+
+- name: "Brasserie Dac"
+  place: "Tarnos (33)"
+  kind: brasserie
+  link: "https://www.instagram.com/brasserie_dac/"
+  logo: "images/logos/dac.png"
+  years: []
+
+- name: "Eighty One"
+  place: "Soual (81)"
+  kind: brasserie
+  link: "https://www.eightyonebrewing.fr/"
+  logo: "images/logos/81.png"
+  years: []
+
+- name: "La Canaulaise"
+  place: "Lacanau (33)"
+  kind: brasserie
+  link: "https://www.lacanaulaise.com/"
+  logo: "images/logos/canaulaise.png"
+  years: []
+
+- name: "La Débauche"
+  place: "Angoulème (16)"
+  kind: brasserie
+  link: "https://www.brasserie-ladebauche.com/"
+  logo: "images/logos/debauche.png"
+  years: []
+
+- name: "La Lune"
+  place: "Bordeaux (33)"
+  kind: brasserie
+  link: "https://brasseurs-lalune.fr/"
+  logo: "images/logos/lune.png"
+  years: []
+
+- name: "Maltolab"
+  place: "Gommerville (28)"
+  kind: brasserie
+  link: "https://www.instagram.com/brasserie_maltolab/"
+  logo: "images/logos/maltolab.png"
+  years: []
+
+- name: "Merlin"
+  place: "Pen'March (29)"
+  kind: brasserie
+  link: "https://www.merlin.beer/"
+  logo: "images/logos/merlin.png"
+  years: []
+
+- name: "Moersleutel"
+  place: "Pays-Bas"
+  kind: brasserie
+  link: "https://moersleutel.com/"
+  logo: "images/logos/moersleutel.png"
+  years: []
+
+- name: "Parallele"
+  place: "Floirac (33)"
+  kind: brasserie
+  link: "https://www.facebook.com/p/Micro-brasserie-Noktua-Brama-61565516728876/"
+  logo: "images/logos/parallele.webp"
+  years: [2026]
+
+- name: "Schlag"
+  place: "Castelnau-De-Mandailles (12)"
+  kind: brasserie
+  link: "https://www.instagram.com/schlag.brastylerie/"
+  logo: "images/logos/schlag.webp"
+  years: []
+
+- name: "Second Degré"
+  place: "Magny-Le-Hongre (77)"
+  kind: brasserie
+  link: "https://www.instagram.com/microbrasserie_seconddegre"
+  logo: "images/logos/second.png"
+  years: []
+
+- name: "Spore"
+  place: "Gravigny (27)"
+  kind: brasserie
+  link: "https://www.brasserie-spore.com/"
+  logo: "images/logos/spore.png"
+  years: []
+
+- name: "Tipsip"
+  place: "Brassy (58)"
+  kind: brasserie
+  link: "https://www.tipsip.fr/"
+  logo: "images/logos/tipsip.png"
+  years: []
+
+- name: "Uncle"
+  place: "Etables-sur-Mer (22)"
+  kind: brasserie
+  link: "https://www.brasserie-uncle.com/"
+  logo: "images/logos/uncle.webp"
+  years: []
+
+- name: "Winterholer"
+  place: "Villenave D'Ornon (33)"
+  kind: brasserie
+  link: "https://brasserie.bio/"
+  logo: "images/logos/winter.png"
+  years: []
+
+- name: "Witty Kitty"
+  place: "Escalquens (31)"
+  kind: brasserie
+  link: "https://www.thewittykitty.fr/"
+  logo: "images/logos/kitty.png"
+  years: []
+
+- name: "Haacht"
+  place: "Belgique"
+  kind: brasserie
+  link: "https://haacht.com/"
+  logo: "images/logos/haacht.jpg"
+  years: []
+
+- name: "Overground"
+  place: "Strasbourg (67)"
+  kind: brasserie
+  link: "https://www.instagram.com/overgroundbrewing"
+  logo: "images/logos/overground.webp"
+  years: []
+
+- name: "Boneless"
+  place: "Châtillon (92)"
+  kind: brasserie
+  link: "http://www.bonelessbrewing.com/"
+  logo: "images/logos/boneless.png"
+  years: []
+
+- name: "Saint-Rieul"
+  place: "Trumilly (60)"
+  kind: brasserie
+  link: "http://www.st-rieul.com/"
+  logo: "images/logos/saintrieul.webp"
+  years: [2026]
+
+- name: "3 Brasseurs Bordeaux"
+  place: "Villenave-d'Ornon (33)"
+  kind: brasserie
+  link: "https://restaurants.3brasseurs.com/fr/france-FR/914/3-brasseurs-bordeaux-villenave-dornon/details"
+  logo: "images/logos/3brasseurs.webp"
+  years: [2026]
+
+- name: "Tête Haute"
+  place: "Le Cellier (44)"
+  kind: brasserie
+  link: "https://www.tete-haute.fr/"
+  logo: "images/logos/tetehaute.webp"
+  years: [2026]
+
+- name: "Callipyge"
+  place: "Labastide-d'Armagnac (40)"
+  kind: brasserie
+  link: "https://www.facebook.com/p/Callipyge-Brewing-61585813042602/"
+  logo: "images/logos/callipyge.webp"
+  years: [2026]
+
+- name: "La Riboterie"
+  place: "Saint-Vivien (17)"
+  kind: brasserie
+  link: "https://www.brasserie-lariboterie.com/"
+  logo: "images/logos/riboterie.webp"
+  years: [2026]
+
+- name: "Goguette cocktail vigneron"
+  place: "Haux (33)"
+  kind: brasserie
+  link: "https://chateau-lamothe.com/la-goguette/"
+  logo: "images/logos/goguette.webp"
+  years: [2026]
+
+- name: "GMTX Brewery"
+  place: "Montestruc-sur-Gers (32)"
+  kind: brasserie
+  link: "https://gmtx-brewery.sumupstore.com/"
+  logo: "images/logos/gmtx.webp"
+  years: [2026]
+
+- name: "Maison Guichard"
+  place: "Saint Morillon (33)"
+  kind: brasserie
+  link: "https://www.maisonguichard.fr"
+  logo: "images/logos/guichard.webp"
+  years: [2026]
+
+- name: "La Plume et l'Épi"
+  place: "Grignols (24)"
+  kind: brasserie
+  link: "https://plumepi.com/"
+  logo: "images/logos/plumepi.png"
+  years: []
+
+- name: "Chapote"
+  place: "Civrac-de-Blaye (33)"
+  kind: brasserie
+  link: "https://www.instagram.com/lachapote/"
+  logo: "images/logos/chapote.webp"
+  years: [2026]
+
+- name: "Lil' Burger"
+  place: "Burger / Bordeaux"
+  kind: food
+  link: "https://www.instagram.com/lil_burger.bx/"
+  logo: "images/logos/lilburger.webp"
+  years: [2026]
+
+- name: "Cookinette"
+  place: "Cookie / Bordeaux"
+  kind: food
+  link: "https://www.instagram.com/_cookinette_/"
+  logo: "images/logos/cookinette.webp"
+  years: [2026]
+
+- name: "Le Van"
+  place: "Gallette - Crêpes / Mérignac"
+  kind: food
+  link: "https://www.instagram.com/levanfoodtruck/"
+  logo: "images/logos/levan.webp"
+  years: [2026]
+
+- name: "Bordeaux Phuket"
+  place: "Thaïlandais / Bordeaux"
+  kind: food
+  link: "https://www.instagram.com/le_bordeaux_phuket/"
+  logo: "images/logos/phuket.webp"
+  years: [2026]

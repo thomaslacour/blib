@@ -1,0 +1,18 @@
+# Scenario "sample": 6 fake events and a partner with a link, to test the filters.
+[module]
+# Mounts: the scenario data comes before the site data.
+[[module.mounts]]
+source = "tests/scenarios/sample/data"
+target = "data"
+[[module.mounts]]
+source = "data"
+target = "data"
+[[module.mounts]]
+source = "content"
+target = "content"
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "layouts"
+target = "layouts"

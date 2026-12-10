@@ -1,0 +1,35 @@
+{{- /* Grand Final: one card per day ([[params.final.days]]), prices, access. */ -}}
+{{ $p := site.Params.final -}}
+<section class="sec sec--red" id="final" aria-labelledby="final-title">
+  <div class="wrap">
+    {{ partial "ui/section-head.html" (dict "p" $p "id" "final-title") }}
+    <div class="final-grid reveal">
+      {{ range $p.days }}{{ $d := time.AsTime .date -}}
+      <div class="card day-card">
+        <div class="day">{{ partial "lib/date.html" (dict "t" $d "format" "short") }}. {{ partial "lib/date.html" (dict "t" $d "format" "day") }}</div>
+        <p>{{ partial "ui/tbc.html" (dict "value" .hours "tbc" .tbc "tag" "b") }}{{ with .text }}<br>{{ partial "lib/text.html" . }}{{ end }}</p>
+      </div>
+      {{ end }}
+      {{ with $p.prices }}
+      <div class="card">
+        <h3>Tarifs</h3>
+        <dl class="prices">
+          {{ range . }}<dt>{{ .label }}</dt>{{ partial "ui/tbc.html" (dict "value" .price "tbc" .tbc "tag" "dd") }}{{ end }}
+        </dl>
+        {{ with $p.ticket_note }}<p class="note">{{ partial "lib/text.html" . }}</p>{{ end }}
+      </div>
+      {{ end }}
+      <div class="card">
+        <h3>Accès</h3>
+        <ul>
+          <li>📍 <a href="{{ $p.map }}">{{ $p.venue }}</a>, {{ $p.address }}</li>
+          {{ range $p.access }}<li>{{ partial "lib/text.html" . }}</li>{{ end }}
+        </ul>
+      </div>
+    </div>
+    <div class="final-cta">
+      <a class="btn btn--yellow" href="{{ site.Params.tickets.url }}">🎟️ {{ site.Params.tickets.label }}</a>
+      {{ with $p.door_note }}<span>{{ partial "lib/text.html" . }}</span>{{ end }}
+    </div>
+  </div>
+</section>

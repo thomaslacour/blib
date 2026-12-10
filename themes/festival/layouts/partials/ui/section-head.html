@@ -1,0 +1,12 @@
+{{- /*
+  Section header: eyebrow, title, lead.
+  Args: p (hugo.toml block with eyebrow, title, lead), id (heading id),
+        class (optional), lead (overrides p.lead when given)
+*/ -}}
+<div class="sec-head {{ .class }}">
+  <div>
+    {{ with partial "lib/tokens.html" (.p.eyebrow | default "") }}<span class="eyebrow">{{ . | markdownify }}</span>{{ end }}
+    <h2 id="{{ .id }}" class="display">{{ partial "lib/text.html" .p.title }}</h2>
+  </div>
+  {{ with cond (isset . "lead") .lead .p.lead }}<p class="lead">{{ partial "lib/text.html" . }}</p>{{ end }}
+</div>

@@ -1,0 +1,5 @@
+{{- /*
+  Prints a text from hugo.toml or data/: tokens, French typography, inline Markdown.
+  Usage: {{ partial "lib/text.html" site.Params.about.lead }}
+*/ -}}
+{{- partial "lib/tokens.html" . | markdownify -}}

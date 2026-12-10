@@ -1,0 +1,9 @@
+{{- /*
+  A hugo.toml menu ([[menus.xxx]]) as a list.
+  Args: menu (site.Menus.xxx), attrs (raw attributes of the <ul>, optional)
+*/ -}}
+<ul {{ .attrs | default "" | safeHTMLAttr }}>
+{{- range .menu }}
+  <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+{{- end }}
+</ul>

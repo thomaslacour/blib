@@ -1,0 +1,9 @@
+# Partners shown at the bottom of the home page.
+# link is optional: with a link, the name becomes clickable. Example:
+# - name: Terre de Liens
+#   link: "https://terredeliens.org/"
+- name: Prévention & Modération
+- name: Soofût
+- name: La Malterie Occitane
+- name: Terre de Liens
+- name: APIPAF

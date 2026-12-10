@@ -1,0 +1,19 @@
+{{- /*
+  "Coming soon" box, for a list not announced yet.
+  Args: text (from hugo.toml), days (optional: days shown as tiles, Grand Final days in red)
+*/ -}}
+{{- $f := partialCached "lib/festival.html" "festival" -}}
+{{- $finals := slice }}{{ range $f.finalDays }}{{ $finals = $finals | append (.Format "2006-01-02") }}{{ end -}}
+<div class="soon">
+  <div>
+    <span class="soon-tag">Bientôt</span>
+    <p>{{ partial "lib/text.html" .text }}</p>
+  </div>
+  {{ with .days }}
+  <ol class="soon-days" aria-hidden="true" style="--n:{{ len . }}">
+    {{ range . }}{{ $final := in $finals (.Format "2006-01-02") -}}
+    <li{{ if $final }} class="is-final"{{ end }}><small>{{ partial "lib/date.html" (dict "t" . "format" "short") }}</small><b>{{ .Day }}</b><span>{{ cond $final "Final" "?" }}</span></li>
+    {{ end }}
+  </ol>
+  {{ end }}
+</div>

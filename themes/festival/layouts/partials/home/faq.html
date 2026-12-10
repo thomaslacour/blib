@@ -1,0 +1,15 @@
+{{- /* FAQ accordion, one question open at a time. Questions in data/faq.yaml. */ -}}
+{{ $p := site.Params.faq -}}
+<section class="sec sec--blue" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    {{ partial "ui/section-head.html" (dict "p" $p "id" "faq-title") }}
+    <div class="faq">
+      {{ range $i, $item := site.Data.faq }}
+      <details name="faq"{{ if eq $i 0 }} open{{ end }}>
+        <summary>{{ partial "lib/text.html" $item.q }}</summary>
+        <div class="answer">{{ partial "lib/tokens.html" $item.a | $.RenderString (dict "display" "block") }}</div>
+      </details>
+      {{ end }}
+    </div>
+  </div>
+</section>
