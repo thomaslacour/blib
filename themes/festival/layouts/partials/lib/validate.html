@@ -30,4 +30,4 @@
   {{- with .logo }}{{ if not (fileExists (path.Join "static" .)) }}{{ errorf "data/exhibitors.yaml: logo static/%s not found" . }}{{ end }}{{ end -}}
 {{- end -}}
 {{- range site.Data.faq }}{{ if not (and .q .a) }}{{ errorf "data/faq.yaml: each question needs q and a" }}{{ end }}{{ end -}}
-{{- range site.Data.partners }}{{ if not .name }}{{ errorf "data/partners.yaml: a partner has no name" }}{{ end }}{{ end -}}
+{{- range site.Data.partners }}{{ if not .name }}{{ errorf "data/partners.yaml: a partner has no name" }}{{ end }}{{ with .logo }}{{ if not (resources.Get (printf "images/partners/%s" .)) }}{{ errorf "data/partners.yaml: %q is not in assets/images/partners/" . }}{{ end }}{{ end }}{{ end -}}

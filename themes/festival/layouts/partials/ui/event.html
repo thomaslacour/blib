@@ -1,18 +1,18 @@
 {{- /*
   One programme card.
   Args: e (event: day as time.Time, type, title, venue, map, time, booking, link, href),
-        types (key → label)
+        types (key → label), pin (its number on the map, if any)
 */ -}}
 {{- $e := .e -}}
 {{- $map := $e.map | default (printf "https://maps.google.com/?%s" (querify "q" (print $e.venue " Bordeaux"))) -}}
-<li class="event" data-day="{{ $e.day.Format "2006-01-02" }}" data-type="{{ $e.type }}">
+<li class="event" data-day="{{ $e.day.Format "2006-01-02" }}" data-type="{{ $e.type }}"{{ with .pin }} data-pin="{{ . }}"{{ end }}>
   <div class="date">
     <small>{{ partial "lib/date.html" (dict "t" $e.day "format" "short") }}</small>
     <b>{{ $e.day.Day }}</b>
     <small>{{ substr (partial "lib/date.html" (dict "t" $e.day "format" "month")) 0 4 }}</small>
   </div>
   <h3>{{ with $e.link }}<a href="{{ . }}">{{ $e.title }}</a>{{ else }}{{ $e.title }}{{ end }}</h3>
-  <p class="where">📍 <a href="{{ $e.href | default $map }}">{{ $e.venue }}</a>{{ with $e.time }} · {{ . }}{{ end }}</p>
+  <p class="where">{{ with .pin }}<span class="pin pin--sm{{ if eq . "★" }} pin--final{{ end }}" title="Repère {{ . }} sur la carte">{{ . }}</span>{{ else }}📍{{ end }} <a href="{{ $e.href | default $map }}">{{ $e.venue }}</a>{{ with $e.time }} · {{ . }}{{ end }}</p>
   <div class="badges">
     <span class="badge{{ if eq $e.type "final" }} badge--final{{ end }}">{{ index .types $e.type }}</span>
     {{- with $e.booking }}

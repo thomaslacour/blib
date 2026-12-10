@@ -18,4 +18,14 @@ types:
 #   time: "17h-19h"             optional
 #   booking: true               optional, shows "Sur réservation" (or a URL to the booking page)
 #   link: "https://…"           optional, link on the title (brewery, Instagram post…)
+#
+# To add the first event: replace `events: []` by `events:`, then uncomment the
+# example below (remove the "# ") and edit it. Copy the block for each event.
+# Place it on the map: add its venue to data/venues.yaml.
 events: []
+#  - date: 2027-04-12
+#    type: tto
+#    title: "TTO Azimut"
+#    venue: "Quinte et Sens"
+#    time: "18h-22h"
+#    booking: false

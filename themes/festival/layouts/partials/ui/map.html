@@ -1,0 +1,12 @@
+{{- /*
+  Map of the places hosting events (lib/places.html), hidden until the List /
+  Map toggle shows it: main.js then loads Leaflet and the OpenStreetMap tiles.
+  Args: places (lib/places.html list), title (label of the map)
+*/ -}}
+{{ with .places -}}
+<div class="map-wrap" hidden>
+  <div class="map" id="map" role="region" aria-label="{{ $.title | default "Carte des lieux" }}" data-places="{{ . | jsonify }}">
+    <p>Chargement de la carte…</p>
+  </div>
+</div>
+{{ end -}}

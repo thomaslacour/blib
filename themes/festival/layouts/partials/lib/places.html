@@ -1,0 +1,31 @@
+{{- /*
+  Places of the programme map, numbered in date order (first event first).
+  Venues come from data/venues.yaml; the Grand Final place from params.final
+  (lat, lon) and gets "★". A venue without coordinates gets no number.
+  Args: events (sorted by day, final days included)
+  Returns: dict "list" (places: name, address, lat, lon, map, pin, final, events)
+                "pins" (venue name → pin)
+*/ -}}
+{{- $places := slice -}}
+{{- $pins := dict -}}
+{{- $lines := dict -}}
+{{- range $e := . -}}
+  {{- $v := false -}}
+  {{- if eq $e.type "final" -}}
+    {{- with site.Params.final }}{{ if .lat }}{{ $v = dict "name" .venue "address" .address "lat" .lat "lon" .lon "map" .map "final" true }}{{ end }}{{ end -}}
+  {{- else -}}
+    {{- range where (site.Data.venues | default slice) "name" $e.venue }}{{ $v = . }}{{ end -}}
+  {{- end -}}
+  {{- with $v -}}
+    {{- if not (index $pins .name) -}}
+      {{- $pin := cond (.final | default false) "★" (string (add (len (where $places "final" false)) 1)) -}}
+      {{- $pins = merge $pins (dict .name $pin) -}}
+      {{- $places = $places | append (dict "name" .name "address" (.address | default "") "lat" .lat "lon" .lon "map" (.map | default "") "pin" $pin "final" (.final | default false)) -}}
+    {{- end -}}
+    {{- $line := dict "d" (partial "lib/date.html" (dict "t" $e.day "format" "short")) "n" $e.day.Day "t" $e.title "h" ($e.time | default "") -}}
+    {{- $lines = merge $lines (dict .name ((index $lines .name | default slice) | append $line)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $list := slice -}}
+{{- range $places }}{{ $list = $list | append (merge . (dict "events" (index $lines .name))) }}{{ end -}}
+{{- return dict "list" $list "pins" $pins -}}

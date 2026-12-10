@@ -121,8 +121,14 @@ class Checker:
             items = re.findall(r"<li( hidden)?>", pick.group(2))
             shown = sum(1 for h in items if not h)
             self.check(shown == min(int(pick.group(1)), len(items)), f"exhibitors: {shown} past logos shown, expected {pick.group(1)}")
+        self.check(bool(week) == ('id="map"' in self.home.html), "map: shown without week events, or missing with them")
+        files = len(list(Path("assets/images/partners").glob("*")))
+        tiles = len(self.home.find("span", "partner--logo") + self.home.find("a", "partner--logo"))
+        self.check(tiles == files, f"partners: {tiles} logos shown, {files} files in assets/images/partners")
 
     def sample(self):
+        pins = set(re.findall(r'<li class="event"[^>]* data-pin="([^"]+)"', self.home.html))
+        self.check(pins == {"1", "2", "3", "4", "5", "★"}, f"map: event cards numbered {sorted(pins)}")
         events = self.home.find("li", "event")
         self.check(len(events) == 8, f"programme: {len(events)} cards, expected 8 (6 + 2 final days)")
         days = re.findall(r'name="day" value="([\d-]+)"', self.home.html)

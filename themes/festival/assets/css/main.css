@@ -129,6 +129,16 @@ sup { font-size: .5em; line-height: 0; text-transform: none; }
   font-size: clamp(4.5rem, 30cqi, 12rem); color: var(--yellow); line-height: .85;
   -webkit-text-stroke: 0; text-shadow: 4px 4px 0 var(--ink);
 }
+/* Optional word written upwards before the big line (params.hero.title_side):
+   the big line shrinks a little so the whole title keeps its width */
+.hero-title .l2:has(.side) { display: flex; align-items: center; gap: .06em; font-size: clamp(4rem, 26cqi, 10.5rem); }
+.hero-title .side {
+  writing-mode: vertical-rl; rotate: 180deg;
+  font-size: .2em; line-height: 1; letter-spacing: .06em; padding-block: .1em;
+  color: var(--ink); text-shadow: none;
+  background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px; padding-inline: .15em;
+  translate: 0 -.04em;
+}
 .hero-dates {
   display: inline-block; margin-block-start: 1.2rem;
   background: var(--ink); color: var(--white); padding: .35em .7em;
@@ -272,9 +282,29 @@ fieldset[data-all] .chip input:checked + span::before { content: none; }
   background: linear-gradient(120deg, #f7d64a, var(--yellow) 45%, #ffe680 55%, var(--yellow));
 }
 .golden-ticket p { margin: 0; }
+.golden-ticket { flex-wrap: wrap; }
+/* Counter: one small ticket per hidden ticket, the found ones faded */
+.gt-count { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: .9rem; }
+.gt-pips { display: flex; gap: 3px; }
+.gt-pips i {
+  inline-size: 14px; block-size: 9px; border-radius: 2px; background: var(--ink);
+  mask: radial-gradient(circle at 0 50%, #0000 2.5px, #000 3px) left / 51% 100% no-repeat,
+        radial-gradient(circle at 100% 50%, #0000 2.5px, #000 3px) right / 51% 100% no-repeat;
+}
+.gt-pips i.found { opacity: .2; }
 
 .logos-label { font-weight: 700; margin-block: 2rem 1rem; }
-.result-count { font-weight: 700; margin: 0 0 1rem; }
+.result-count { font-weight: 700; margin: 0; }
+.prog-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-block-end: 1rem; }
+/* List / Map toggle: two pills in one sticker */
+.view-toggle { display: inline-flex; border: var(--border); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); overflow: hidden; background: var(--white); }
+.view-toggle button {
+  font: 800 .85rem/1 "Rubik", sans-serif; text-transform: uppercase; letter-spacing: .03em;
+  padding: .55em 1em; border: 0; background: none; color: var(--ink); cursor: pointer;
+}
+.view-toggle button + button { border-inline-start: 2px solid var(--ink); }
+.view-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--yellow); }
+.view-toggle button:focus-visible { outline: 3px solid var(--yellow); outline-offset: -5px; }
 .events { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .event {
   display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; align-items: start;
@@ -297,8 +327,9 @@ fieldset[data-all] .chip input:checked + span::before { content: none; }
 .card h3 { font-size: 1.5rem; font-weight: 900; text-transform: uppercase; margin-block-end: .75rem; }
 .card ul { padding-inline-start: 1.1rem; margin: 0; }
 .card li + li { margin-block-start: .35rem; }
-.day-card { background: var(--yellow); }
-.day-card .day { font-size: clamp(2.4rem, 6vw, 3.4rem); font-weight: 900; line-height: 1; text-transform: uppercase; }
+.day-card { background: var(--yellow); container-type: inline-size; }
+/* "Sam. 17" on one line: the size follows the card width */
+.day-card .day { font-size: min(3.4rem, 22cqi); white-space: nowrap; font-weight: 900; line-height: 1; text-transform: uppercase; }
 .prices { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; margin: 0; }
 .prices dt { font-weight: 600; }
 .prices dd { margin: 0; font-weight: 900; font-size: 1.25rem; }
@@ -309,6 +340,9 @@ fieldset[data-all] .chip input:checked + span::before { content: none; }
    width = base × √(aspect ratio), so wide logos get wider but not taller
    (the "logo soup" scale factor of 0.5). --r is width / height. */
 .logos {
+  /* Logos are tinted until hovered. Same function list in both states so the
+     change animates; swap --tint for another theme colour */
+  --tint: grayscale(1) sepia(0) hue-rotate(0deg) saturate(1) brightness(1.05) opacity(.7);
   --base: clamp(70px, 11vw, 120px);
   --row: clamp(100px, 24vw, 150px);
   list-style: none; margin: 0; padding: 0;
@@ -324,7 +358,8 @@ fieldset[data-all] .chip input:checked + span::before { content: none; }
   /* very wide logos stop growing at a 2.5 ratio */
   inline-size: calc(var(--base) * sqrt(min(var(--r), 2.5)));
   block-size: auto; max-inline-size: 100%; max-block-size: calc(var(--row) - 22px);
-  transition: scale .25s cubic-bezier(.3, 1.6, .5, 1), rotate .25s, filter .25s;
+  filter: var(--tint) drop-shadow(0 0 0 transparent);
+  transition: scale .25s cubic-bezier(.3, 1.6, .5, 1), rotate .25s, filter .35s;
 }
 .logos .name {
   white-space: nowrap;
@@ -333,7 +368,7 @@ fieldset[data-all] .chip input:checked + span::before { content: none; }
   opacity: 0; translate: 0 -6px; transition: opacity .2s, translate .2s;
 }
 /* Hover: the logo pops like a sticker and its name shows; works for black and white logos too */
-.logos a:is(:hover, :focus-visible) img { scale: 1.08; rotate: -4deg; filter: drop-shadow(5px 5px 0 var(--yellow)); }
+.logos a:is(:hover, :focus-visible) img { scale: 1.08; rotate: -4deg; filter: grayscale(0) sepia(0) hue-rotate(0deg) saturate(1) brightness(1) opacity(1) drop-shadow(5px 5px 0 var(--yellow)); }
 .logos a:is(:hover, :focus-visible) .name { opacity: 1; translate: 0 0; }
 @media (max-width: 480px) { .logos .name { font-size: .78rem; letter-spacing: .02em; } }
 @media (hover: none) { .logos .name { opacity: 1; translate: 0 0; background: transparent; color: inherit; } }
@@ -365,6 +400,34 @@ fieldset[data-all] .chip input:checked + span::before { content: none; }
   .faq details[open]::details-content { block-size: auto; }
 }
 
+/* ---------- Map of the places (ui/map.html, drawn by main.js) ---------- */
+.map-wrap { margin: 0; }
+.map {
+  block-size: clamp(300px, 55vw, 460px); position: relative; z-index: 0;
+  border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  background: var(--cream); display: grid; place-items: center; font-weight: 700;
+}
+/* Softer tiles so that the pins stand out */
+.map .leaflet-tile-pane { filter: saturate(.55) contrast(.95) brightness(1.03); }
+.pin {
+  display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: 50%;
+  background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  font: 900 .95rem/1 Rubik, system-ui, sans-serif; transition: scale .15s;
+}
+.pin:hover { scale: 1.2; }
+.pin--sm { display: inline-grid; inline-size: 1.5em; block-size: 1.5em; font-size: .8rem; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); vertical-align: .1em; }
+/* Hovered event card lifts like the buttons */
+.event { transition: translate .15s, box-shadow .15s; }
+.event:hover { translate: -3px -3px; box-shadow: 9px 9px 0 var(--ink); }
+@media (prefers-reduced-motion: reduce) { .event { transition: none; } }
+.pin--final { background: var(--red); color: var(--white); font-size: 1.1rem; }
+.pin-popup .leaflet-popup-content-wrapper { border: var(--border); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); }
+.pin-popup .leaflet-popup-content { margin: .8rem 1rem; font: 500 .9rem/1.35 Rubik, system-ui, sans-serif; }
+.pin-popup strong { display: block; font-weight: 900; text-transform: uppercase; }
+.pin-popup small { display: block; color: #555; }
+.pin-popup ul { margin: .4rem 0; padding-inline-start: 1rem; }
+.pin-popup a { font-weight: 800; color: var(--ink); }
+
 /* ---------- Partners + footer ---------- */
 .partners { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 0; }
 .partner {
@@ -377,6 +440,24 @@ a.partner::after { content: " ↗"; }
 a.partner:hover { translate: -2px -2px; box-shadow: 6px 6px 0 var(--ink); background: var(--yellow); }
 a.partner:active { translate: 2px 2px; box-shadow: 1px 1px 0 var(--ink); }
 @media (prefers-reduced-motion: reduce) { a.partner { transition: none; } }
+/* Logos: plain ink files (scripts/trim_logo.py --partner), straight on the
+   background; any other file is greyed and its white blended away. Same visual size whatever the shape: the width follows the
+   aspect ratio --r, centred on one line */
+.partners:has(.partner--logo) { gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; }
+.partner--logo {
+  --base: clamp(56px, 9vw, 84px);
+  display: grid; place-items: center; block-size: calc(var(--base) * 1.25);
+  padding: 0; border: 0; border-radius: 0; background: none;
+}
+.partner--logo img {
+  display: block; inline-size: calc(var(--base) * sqrt(min(var(--r, 1), 4))); block-size: auto;
+  max-block-size: 100%; object-fit: contain; filter: grayscale(1); mix-blend-mode: multiply;
+  transition: scale .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+a.partner--logo, a.partner--logo:is(:hover, :active) { box-shadow: none; background: none; translate: none; }
+a.partner--logo::after { content: none; }
+.partner--logo:is(:hover, :focus-visible) img { scale: 1.08; }
+@media (prefers-reduced-motion: reduce) { .partner--logo img { transition: none; } }
 footer { background: var(--ink); color: var(--white); padding-block: 3rem 6rem; }
 footer .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 footer h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; color: var(--yellow); margin-block-end: .75rem; }

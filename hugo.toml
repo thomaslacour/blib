@@ -66,6 +66,7 @@ bar = "Grand Final<br>{final}"          # texte de la barre mobile
 
 [params.hero]
 title = ["Bordeaux", "Beer", "Festival"]   # trois lignes, la 2e en grand et en jaune
+title_side = "Craft"                       # mot écrit à la verticale devant la 2e ligne ; "" pour l'enlever
 programme_button = "Voir le programme"
 mascot_alt = "La chope mascotte du festival danse au milieu des pâquerettes et des confettis"
 [params.hero.tag]                          # étiquette rouge ; supprimer le bloc pour la cacher
@@ -95,11 +96,16 @@ eyebrow = "{semaine}"
 title = "La semaine BLIB"
 lead = "TTO, rencontres, visites de brasseries, ateliers et quiz dans les bars et caves partenaires."
 empty = "Le programme de la semaine sera annoncé prochainement. Suis-nous sur Instagram pour ne rien rater !"
+map_title = "Carte des lieux"  # vue Carte du programme (lieux dans data/venues.yaml)
 
 [params.golden_ticket]       # encadré sous le programme ; enable = false le cache
 enable = true
 title = "Ticket d'Or"
 text = "Des entrées gratuites pour le Grand Final sont cachées chez nos lieux partenaires pendant la semaine."
+total = 0                     # tickets cachés ; 0 = pas de compteur
+left = 0                      # encore à trouver : à mettre à jour pendant la semaine
+left_text = "Encore {left} sur {total} à trouver"
+none_text = "Tous les tickets d'or ont été trouvés, bravo !"
 
 [params.final]
 eyebrow = "{final_jours}"
@@ -108,10 +114,12 @@ venue = "Les Vivres de l'Art"
 at = "aux Vivres de l'Art"      # le lieu précédé de « à » (au, aux, à la…)
 lead = "Un pôle d'art contemporain installé dans les anciens magasins de vivres de la Marine royale : atelier, galerie, jardins arborés et sculptures. Le décor parfait pour 20 à 30 brasseries, de la food, de la musique et des animations."
 address = "4 rue Achard, 33300 Bordeaux"
+lat = 44.8642                   # position sur la carte du programme (openstreetmap.org, clic droit)
+lon = -0.5495
 map = "https://maps.google.com/?q=Les+Vivres+de+l'Art+Bordeaux"
 access = ["🚋 Tram B, arrêt Rue Achard"]
 ticket_note = "Le billet comprend l'entrée et le verre collector de 25 cl. Les bières se paient aux stands."
-door_note = "Les préventes ne sont qu'une partie des billets : il en restera à l'entrée."
+door_note = ""                  # phrase à côté du bouton billetterie ; vide = rien (déjà dans la FAQ)
 
 # Un bloc par jour du Grand Final (un seul bloc pour un final d'un jour)
 [[params.final.days]]

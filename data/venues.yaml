@@ -1,0 +1,13 @@
+# Places hosting week events, drawn on the programme map. The Grand Final place
+# is in hugo.toml ([params.final] lat, lon).
+# name must be written exactly as the `venue` of its events in programme.yaml.
+# lat/lon: on openstreetmap.org, right-click the place → "Show address" gives them.
+# map (optional): link of the "Itinéraire" button, else Google Maps directions.
+#
+# To add the first place: delete the `[]` line, then uncomment the example below
+# (remove the "# ") and edit it. Copy the block for each place.
+[]
+# - name: "Quinte et Sens"
+#   address: "12 rue Exemple, Bordeaux"
+#   lat: 44.8412
+#   lon: -0.5742

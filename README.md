@@ -14,7 +14,8 @@ Content and layout are separate. To update the site, edit only:
 | Header and footer links | `hugo.toml`, `[[menus.main]]`, `[[menus.follow]]`, `[[menus.infos]]` |
 | Week programme | `data/programme.yaml` |
 | Exhibitors | `data/exhibitors.yaml`, logos in `static/images/logos/` |
-| FAQ, partners | `data/faq.yaml`, `data/partners.yaml` |
+| FAQ | `data/faq.yaml` |
+| Partners | drop a logo in `assets/images/partners/` (`scripts/trim_logo.py <file> <name> --partner [--clear]`); name, link and order in `data/partners.yaml` |
 | Long pages (prevention, gallery, legal…) | `content/` (Markdown) |
 
 Dates are written once: texts use tokens such as `{semaine}`, `{final}` or `{au_lieu}`,

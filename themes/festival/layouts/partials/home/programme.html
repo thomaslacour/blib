@@ -17,6 +17,7 @@
   {{ $events = $events | append (dict "day" (time.AsTime $d.date) "type" "final" "title" $title "venue" site.Params.final.venue "href" "#final" "time" $d.hours) -}}
 {{ end -}}
 {{ $events = sort $events "day" -}}
+{{ $places := partial "lib/places.html" $events -}}
 
 <section class="sec sec--white" id="programme" aria-labelledby="prog-title">
   <div class="wrap">
@@ -50,14 +51,29 @@
     {{ with site.Params.golden_ticket }}{{ if .enable }}
     <aside class="golden-ticket" aria-label="{{ .title }}">
       <p><b>{{ .title }}</b> · {{ partial "lib/text.html" .text }}</p>
+      {{ $gt := . }}{{ with .total }}{{ $left := $gt.left | default 0 -}}
+      <p class="gt-count">
+        <span class="gt-pips" aria-hidden="true">{{ range seq . }}<i{{ if gt . $left }} class="found"{{ end }}></i>{{ end }}</span>
+        {{ if gt $left 0 }}{{ replace (replace $gt.left_text "{left}" (string $left)) "{total}" (string .) }}{{ else }}{{ $gt.none_text }}{{ end }}
+      </p>
+      {{ end }}
     </aside>
     {{ end }}{{ end }}
 
     {{ if $hasWeek }}
-    <p class="result-count" id="result-count" role="status" data-one="événement" data-many="événements" data-none="Aucun événement pour ces filtres.">{{ len $events }} événements</p>
+    <div class="prog-bar">
+      <p class="result-count" id="result-count" role="status" data-one="événement" data-many="événements" data-none="Aucun événement pour ces filtres.">{{ len $events }} événements</p>
+      {{ if $places.list }}
+      <div class="view-toggle" id="view" role="group" aria-label="Affichage" hidden>
+        <button type="button" data-view="list" aria-pressed="true">☰ Liste</button>
+        <button type="button" data-view="map" aria-pressed="false">📍 Carte</button>
+      </div>
+      {{ end }}
+    </div>
     <ul class="events" id="events">
-      {{ range $events }}{{ partial "ui/event.html" (dict "e" . "types" $types) }}{{ end }}
+      {{ range $events }}{{ partial "ui/event.html" (dict "e" . "types" $types "pin" (index $places.pins .venue)) }}{{ end }}
     </ul>
+    {{ partial "ui/map.html" (dict "places" $places.list "title" $p.map_title) }}
     {{ end }}
   </div>
 </section>

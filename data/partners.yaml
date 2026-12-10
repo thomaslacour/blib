@@ -1,9 +1,17 @@
-# Partners shown at the bottom of the home page.
-# link is optional: with a link, the name becomes clickable. Example:
-# - name: Terre de Liens
-#   link: "https://terredeliens.org/"
-- name: Prévention & Modération
-- name: Soofût
-- name: La Malterie Occitane
-- name: Terre de Liens
-- name: APIPAF
+# Partners at the bottom of the home page.
+# Every image in assets/images/partners/ shows up on its own. To get a plain
+# black logo like the others (margins trimmed, colours black, white removed):
+#   python3 scripts/trim_logo.py <file> <name> --partner [--clear]
+# --clear also removes a coloured square behind the logo.
+# An entry here sets its name (alt text), an optional link and the order; files
+# without an entry come after, named from the file name. An entry without logo
+# shows the name in a pill. Example:
+# - name: "Soofût"
+#   logo: soofut.png
+#   link: "https://example.org/"
+- name: "Ville de Bordeaux"
+  logo: bordeaux.png
+- name: "La Malterie Occitane"
+  logo: malterie-occitane.png
+- name: "Pinteo"
+  logo: pinteo.png

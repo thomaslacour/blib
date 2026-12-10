@@ -1,0 +1,6 @@
+# Scenario "sample": fake places around Bordeaux, never published.
+- { name: "Bar Test 1", address: "1 rue Test, Bordeaux", lat: 44.8412, lon: -0.5742 }
+- { name: "Bar Test 2", lat: 44.8378, lon: -0.5792 }
+- { name: "Bar Test 3", lat: 44.8501, lon: -0.5701 }
+- { name: "Brasserie Test", lat: 44.8268, lon: -0.5561 }
+- { name: "Cave Test", lat: 44.8445, lon: -0.5658 }

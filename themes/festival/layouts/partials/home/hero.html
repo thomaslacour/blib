@@ -6,7 +6,7 @@
   <div class="wrap hero-grid">
     <div class="hero-title">
       <h1 id="hero-title" class="display">
-        {{ range $i, $line := $p.hero.title }}<span class="l{{ add $i 1 }}">{{ $line }}</span> {{ end }}
+        {{ range $i, $line := $p.hero.title }}<span class="l{{ add $i 1 }}">{{ if eq $i 1 }}{{ with $p.hero.title_side }}<span class="side">{{ . }}</span> {{ end }}{{ end }}{{ $line }}</span> {{ end }}
       </h1>
       <p class="hero-dates">
         <time datetime="{{ $f.start.Format "2006-01-02" }}">{{ partial "lib/range.html" (dict "from" $f.start "to" $f.end) }} {{ $f.end.Year }}</time>

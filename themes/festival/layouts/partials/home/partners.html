@@ -1,11 +1,40 @@
-{{- /* Partners from data/partners.yaml; with a link, the pill becomes a link. */ -}}
+{{- /*
+  Partners: every image in assets/images/partners/ is shown, in black and white
+  (scripts/trim_logo.py --partner makes it a plain ink logo; any other file is
+  greyed by the CSS). data/partners.yaml gives a name, a link and the order (entries first,
+  then the other files by name); an entry without a logo shows as a name pill.
+*/ -}}
 {{ $p := site.Params.partners -}}
+{{ $list := slice -}}
+{{ $used := slice -}}
+{{ range site.Data.partners -}}
+  {{ $img := false }}{{ with .logo }}{{ $img = resources.Get (printf "images/partners/%s" .) }}{{ $used = $used | append . }}{{ end -}}
+  {{ $list = $list | append (dict "name" .name "link" .link "img" $img) -}}
+{{ end -}}
+{{ range resources.Match "images/partners/*" -}}
+  {{ $file := path.Base .Name -}}
+  {{ if not (in $used $file) -}}
+    {{ $name := replaceRE `[-_]+` " " (strings.TrimSuffix (path.Ext $file) $file) | title -}}
+    {{ $list = $list | append (dict "name" $name "link" "" "img" .) -}}
+  {{ end -}}
+{{ end -}}
 <section class="sec sec--white" aria-labelledby="part-title">
   <div class="wrap">
     {{ partial "ui/section-head.html" (dict "p" $p "id" "part-title" "class" "sec-head--small") }}
     <ul class="partners">
-      {{ range $partner := site.Data.partners }}
-      <li>{{ with .link }}<a class="partner" href="{{ . }}">{{ $partner.name }}</a>{{ else }}<span class="partner">{{ .name }}</span>{{ end }}</li>
+      {{ range $e := $list -}}
+      {{ $inner := $e.name | htmlEscape -}}
+      {{ $class := "partner" -}}
+      {{ with $e.img -}}
+        {{ $src := . }}{{ $size := "" -}}
+        {{ if ne .MediaType.SubType "svg" -}}
+          {{ $src = .Fit "400x400 webp q88" -}}
+          {{ $size = printf ` width="%d" height="%d" style="--r:%.3f"` $src.Width $src.Height (div (float $src.Width) $src.Height) -}}
+        {{ end -}}
+        {{ $inner = printf `<img src="%s" alt="%s" loading="lazy"%s>` $src.RelPermalink ($e.name | htmlEscape) $size -}}
+        {{ $class = "partner partner--logo" -}}
+      {{ end -}}
+      <li>{{ with $e.link }}{{ printf `<a class="%s" href="%s">%s</a>` $class (. | htmlEscape) $inner | safeHTML }}{{ else }}{{ printf `<span class="%s">%s</span>` $class $inner | safeHTML }}{{ end }}</li>
       {{ end }}
     </ul>
   </div>
